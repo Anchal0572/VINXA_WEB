@@ -271,6 +271,24 @@ export function TranscriptTab({
                                 </span>
                               )}
                               {formatMs(item.start_ms)}
+                              <span
+                                role="button"
+                                tabIndex={0}
+                                title="Highlight moment"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  highlightMutation.mutate(item);
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") {
+                                    e.stopPropagation();
+                                    highlightMutation.mutate(item);
+                                  }
+                                }}
+                                className="rounded p-0.5 hover:bg-accent hover:text-amber-500"
+                              >
+                                <Bookmark className="h-3.5 w-3.5" />
+                              </span>
                             </span>
                           </div>
                           <p className="text-sm leading-relaxed">
