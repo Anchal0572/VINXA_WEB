@@ -1,0 +1,322 @@
+[
+  {
+    "id": "qa-01",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "What did Priya decide about pricing?",
+    "expected_speaker": "Priya Nair",
+    "expected_start_ms": 10000,
+    "expected_end_ms": 15000,
+    "expected_keywords": ["29", "seat", "starter"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-02",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What latency target did Anchal set for retrieval?",
+    "expected_speaker": "Anchal Keshri",
+    "expected_start_ms": 5000,
+    "expected_end_ms": 9000,
+    "expected_keywords": ["200ms", "retrieval"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-03",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "Which database extension is Rohan using for hybrid search?",
+    "expected_speaker": "Rohan Verma",
+    "expected_start_ms": 10000,
+    "expected_end_ms": 14000,
+    "expected_keywords": ["pgvector", "hnsw"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-04",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "When is the enterprise annual discount offered according to Priya?",
+    "expected_speaker": "Priya Nair",
+    "expected_start_ms": 20000,
+    "expected_end_ms": 25000,
+    "expected_keywords": ["20%", "annual"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-05",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What STT provider did Rohan say is the default?",
+    "expected_speaker": "Rohan Verma",
+    "expected_start_ms": 15000,
+    "expected_end_ms": 19000,
+    "expected_keywords": ["deepgram"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-06",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "Which email provider did Anchal choose for follow-ups?",
+    "expected_speaker": "Anchal Keshri",
+    "expected_start_ms": 20000,
+    "expected_end_ms": 24000,
+    "expected_keywords": ["resend"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-07",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "What did Priya say about the demo deck?",
+    "expected_speaker": "Priya Nair",
+    "expected_start_ms": 30000,
+    "expected_end_ms": 34000,
+    "expected_keywords": ["demo", "deck"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-08",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "How are webhooks verified according to Rohan?",
+    "expected_speaker": "Rohan Verma",
+    "expected_start_ms": 25000,
+    "expected_end_ms": 29000,
+    "expected_keywords": ["svix", "hmac"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-09",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What did Anchal say about backchannel interruptions?",
+    "expected_speaker": "Anchal Keshri",
+    "expected_start_ms": 30000,
+    "expected_end_ms": 35000,
+    "expected_keywords": ["backchannel", "split"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-10",
+    "expected_meeting": null,
+    "question": "What did the team decide about the Kubernetes GPU cluster budget?",
+    "expected_speaker": null,
+    "expected_start_ms": null,
+    "expected_end_ms": null,
+    "expected_keywords": [],
+    "expect_not_found": true
+  },
+  {
+    "id": "qa-11",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "What free trial duration did Kabir propose?",
+    "expected_speaker": "Kabir Mehta",
+    "expected_start_ms": 36000,
+    "expected_end_ms": 42000,
+    "expected_keywords": ["14-day", "trial"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-12",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "Which CRM integration did Kabir say enterprise leads requested?",
+    "expected_speaker": "Kabir Mehta",
+    "expected_start_ms": 43000,
+    "expected_end_ms": 48000,
+    "expected_keywords": ["hubspot", "crm"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-13",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "How many seats are included in the team plan according to Priya?",
+    "expected_speaker": "Priya Nair",
+    "expected_start_ms": 50000,
+    "expected_end_ms": 55000,
+    "expected_keywords": ["25", "seats"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-14",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What overlap threshold in milliseconds did Anchal configure?",
+    "expected_speaker": "Anchal Keshri",
+    "expected_start_ms": 36000,
+    "expected_end_ms": 41000,
+    "expected_keywords": ["300", "threshold"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-15",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What gap threshold does turns merging use according to Rohan?",
+    "expected_speaker": "Rohan Verma",
+    "expected_start_ms": 42000,
+    "expected_end_ms": 47000,
+    "expected_keywords": ["1500", "turns"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-16",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "Which fallback STT provider did Rohan mention?",
+    "expected_speaker": "Rohan Verma",
+    "expected_start_ms": 48000,
+    "expected_end_ms": 53000,
+    "expected_keywords": ["assemblyai"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-17",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "What announcement does the bot post on join according to Meera?",
+    "expected_speaker": "Meera Iyer",
+    "expected_start_ms": 5000,
+    "expected_end_ms": 10000,
+    "expected_keywords": ["recording", "notes"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-18",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "How are user passwords hashed according to Aarav?",
+    "expected_speaker": "Aarav Shah",
+    "expected_start_ms": 11000,
+    "expected_end_ms": 16000,
+    "expected_keywords": ["pbkdf2", "httponly"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-19",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "How are password-protected share links secured according to Meera?",
+    "expected_speaker": "Meera Iyer",
+    "expected_start_ms": 17000,
+    "expected_end_ms": 22000,
+    "expected_keywords": ["share", "password"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-20",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "What does the delete meeting button erase according to Aarav?",
+    "expected_speaker": "Aarav Shah",
+    "expected_start_ms": 23000,
+    "expected_end_ms": 28000,
+    "expected_keywords": ["cascade", "transcript"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-21",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "How is webhook idempotency enforced according to Aarav?",
+    "expected_speaker": "Aarav Shah",
+    "expected_start_ms": 29000,
+    "expected_end_ms": 34000,
+    "expected_keywords": ["webhook_events", "dedupe"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-22",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "Which social channel did Kabir pick for launch day?",
+    "expected_speaker": "Kabir Mehta",
+    "expected_start_ms": 56000,
+    "expected_end_ms": 61000,
+    "expected_keywords": ["linkedin", "launch"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-23",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What fusion formula merges vector and keyword search according to Anchal?",
+    "expected_speaker": "Anchal Keshri",
+    "expected_start_ms": 54000,
+    "expected_end_ms": 59000,
+    "expected_keywords": ["reciprocal", "fusion"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-24",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What token range is targeted per chunk according to Rohan?",
+    "expected_speaker": "Rohan Verma",
+    "expected_start_ms": 60000,
+    "expected_end_ms": 65000,
+    "expected_keywords": ["200", "400", "tokens"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-25",
+    "expected_meeting": "Pricing & GTM Review",
+    "question": "What support SLA did Priya promise for enterprise accounts?",
+    "expected_speaker": "Priya Nair",
+    "expected_start_ms": 62000,
+    "expected_end_ms": 67000,
+    "expected_keywords": ["4-hour", "sla"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-26",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "Where are mock emails written in development according to Meera?",
+    "expected_speaker": "Meera Iyer",
+    "expected_start_ms": 35000,
+    "expected_end_ms": 40000,
+    "expected_keywords": ["emails", "html"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-27",
+    "expected_meeting": "Security & Privacy Audit",
+    "question": "How many days before due date do reminders fire according to Meera?",
+    "expected_speaker": "Meera Iyer",
+    "expected_start_ms": 41000,
+    "expected_end_ms": 46000,
+    "expected_keywords": ["reminder", "before"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-28",
+    "expected_meeting": "Engineering Diarization Sync",
+    "question": "What language mode detects Hinglish transcripts according to Anchal?",
+    "expected_speaker": "Anchal Keshri",
+    "expected_start_ms": 66000,
+    "expected_end_ms": 71000,
+    "expected_keywords": ["hinglish", "detect"],
+    "expect_not_found": false
+  },
+  {
+    "id": "qa-29",
+    "expected_meeting": null,
+    "question": "What did the team decide about the iOS Swift native app?",
+    "expected_speaker": null,
+    "expected_start_ms": null,
+    "expected_end_ms": null,
+    "expected_keywords": [],
+    "expect_not_found": true
+  },
+  {
+    "id": "qa-30",
+    "expected_meeting": null,
+    "question": "Which office snack vendor did Priya approve for Bengaluru?",
+    "expected_speaker": null,
+    "expected_start_ms": null,
+    "expected_end_ms": null,
+    "expected_keywords": [],
+    "expect_not_found": true
+  },
+  {
+    "id": "qa-31",
+    "expected_meeting": null,
+    "question": "What is the Bitcoin treasury allocation discussed by Kabir?",
+    "expected_speaker": null,
+    "expected_start_ms": null,
+    "expected_end_ms": null,
+    "expected_keywords": [],
+    "expect_not_found": true
+  },
+  {
+    "id": "qa-32",
+    "expected_meeting": null,
+    "question": "When is the Tokyo hardware manufacturing tour scheduled?",
+    "expected_speaker": null,
+    "expected_start_ms": null,
+    "expected_end_ms": null,
+    "expected_keywords": [],
+    "expect_not_found": true
+  }
+]

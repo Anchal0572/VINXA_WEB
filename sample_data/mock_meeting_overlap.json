@@ -1,0 +1,91 @@
+[
+  {
+    "event": "bot.joining_call",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "joining_call", "sub_code": null, "updated_at": "2026-11-30T11:00:00Z" }
+    }
+  },
+  {
+    "event": "bot.in_call_recording",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_call_recording", "sub_code": null, "updated_at": "2026-11-30T11:00:08Z" }
+    }
+  },
+  {
+    "event": "transcript.partial_data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri" },
+        "words": [
+          { "text": "Wait,", "start_timestamp": { "relative": 4.0 }, "end_timestamp": { "relative": 4.3 } },
+          { "text": "did", "start_timestamp": { "relative": 4.3 }, "end_timestamp": { "relative": 4.6 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri" },
+        "words": [
+          { "text": "Wait,", "start_timestamp": { "relative": 4.0 }, "end_timestamp": { "relative": 4.3 } },
+          { "text": "did", "start_timestamp": { "relative": 4.3 }, "end_timestamp": { "relative": 4.6 } },
+          { "text": "we", "start_timestamp": { "relative": 4.6 }, "end_timestamp": { "relative": 4.8 } },
+          { "text": "switch", "start_timestamp": { "relative": 4.8 }, "end_timestamp": { "relative": 5.3 } },
+          { "text": "to", "start_timestamp": { "relative": 5.3 }, "end_timestamp": { "relative": 5.5 } },
+          { "text": "Deepgram?", "start_timestamp": { "relative": 5.5 }, "end_timestamp": { "relative": 6.2 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma" },
+        "words": [
+          { "text": "Yes,", "start_timestamp": { "relative": 5.1 }, "end_timestamp": { "relative": 5.4 } },
+          { "text": "Deepgram", "start_timestamp": { "relative": 5.4 }, "end_timestamp": { "relative": 5.9 } },
+          { "text": "is", "start_timestamp": { "relative": 5.9 }, "end_timestamp": { "relative": 6.1 } },
+          { "text": "default!", "start_timestamp": { "relative": 6.1 }, "end_timestamp": { "relative": 6.7 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair" },
+        "words": [
+          { "text": "Actually", "start_timestamp": { "relative": 5.6 }, "end_timestamp": { "relative": 6.0 } },
+          { "text": "AssemblyAI", "start_timestamp": { "relative": 6.0 }, "end_timestamp": { "relative": 6.6 } },
+          { "text": "is", "start_timestamp": { "relative": 6.6 }, "end_timestamp": { "relative": 6.8 } },
+          { "text": "a", "start_timestamp": { "relative": 6.8 }, "end_timestamp": { "relative": 6.9 } },
+          { "text": "fallback.", "start_timestamp": { "relative": 6.9 }, "end_timestamp": { "relative": 7.5 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "bot.call_ended",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "call_ended", "sub_code": null, "updated_at": "2026-11-30T11:02:00Z" }
+    }
+  },
+  {
+    "event": "bot.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-11-30T11:02:05Z" }
+    }
+  }
+]

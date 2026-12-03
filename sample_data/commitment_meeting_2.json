@@ -1,0 +1,82 @@
+[
+  {
+    "event": "bot.in_call_recording",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_call_recording", "sub_code": null, "updated_at": "2026-11-27T10:00:00Z" }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri", "is_host": true },
+        "timestamp": { "relative": 1.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma", "is_host": false },
+        "timestamp": { "relative": 2.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair", "is_host": false },
+        "timestamp": { "relative": 3.0 }
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma" },
+        "words": [
+          { "text": "I", "start_timestamp": { "relative": 6.0 }, "end_timestamp": { "relative": 6.2 } },
+          { "text": "have", "start_timestamp": { "relative": 6.2 }, "end_timestamp": { "relative": 6.5 } },
+          { "text": "completed", "start_timestamp": { "relative": 6.5 }, "end_timestamp": { "relative": 7.0 } },
+          { "text": "and", "start_timestamp": { "relative": 7.0 }, "end_timestamp": { "relative": 7.2 } },
+          { "text": "sent", "start_timestamp": { "relative": 7.2 }, "end_timestamp": { "relative": 7.5 } },
+          { "text": "the", "start_timestamp": { "relative": 7.5 }, "end_timestamp": { "relative": 7.7 } },
+          { "text": "budget", "start_timestamp": { "relative": 7.7 }, "end_timestamp": { "relative": 8.1 } },
+          { "text": "report", "start_timestamp": { "relative": 8.1 }, "end_timestamp": { "relative": 8.6 } },
+          { "text": "to", "start_timestamp": { "relative": 8.6 }, "end_timestamp": { "relative": 8.8 } },
+          { "text": "finance.", "start_timestamp": { "relative": 8.8 }, "end_timestamp": { "relative": 9.4 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair" },
+        "words": [
+          { "text": "Marketing", "start_timestamp": { "relative": 12.0 }, "end_timestamp": { "relative": 12.5 } },
+          { "text": "slides", "start_timestamp": { "relative": 12.5 }, "end_timestamp": { "relative": 12.9 } },
+          { "text": "look", "start_timestamp": { "relative": 12.9 }, "end_timestamp": { "relative": 13.2 } },
+          { "text": "great.", "start_timestamp": { "relative": 13.2 }, "end_timestamp": { "relative": 13.7 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "bot.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-11-27T10:05:00Z" }
+    }
+  }
+]

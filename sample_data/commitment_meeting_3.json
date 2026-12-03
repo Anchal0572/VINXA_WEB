@@ -1,0 +1,79 @@
+[
+  {
+    "event": "bot.in_call_recording",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_call_recording", "sub_code": null, "updated_at": "2026-12-01T10:00:00Z" }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri", "is_host": true },
+        "timestamp": { "relative": 1.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma", "is_host": false },
+        "timestamp": { "relative": 2.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair", "is_host": false },
+        "timestamp": { "relative": 3.0 }
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri" },
+        "words": [
+          { "text": "Deployment", "start_timestamp": { "relative": 6.0 }, "end_timestamp": { "relative": 6.6 } },
+          { "text": "is", "start_timestamp": { "relative": 6.6 }, "end_timestamp": { "relative": 6.8 } },
+          { "text": "scheduled", "start_timestamp": { "relative": 6.8 }, "end_timestamp": { "relative": 7.3 } },
+          { "text": "for", "start_timestamp": { "relative": 7.3 }, "end_timestamp": { "relative": 7.5 } },
+          { "text": "tonight.", "start_timestamp": { "relative": 7.5 }, "end_timestamp": { "relative": 8.0 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair" },
+        "words": [
+          { "text": "We", "start_timestamp": { "relative": 11.0 }, "end_timestamp": { "relative": 11.2 } },
+          { "text": "are", "start_timestamp": { "relative": 11.2 }, "end_timestamp": { "relative": 11.4 } },
+          { "text": "ready", "start_timestamp": { "relative": 11.4 }, "end_timestamp": { "relative": 11.7 } },
+          { "text": "with", "start_timestamp": { "relative": 11.7 }, "end_timestamp": { "relative": 11.9 } },
+          { "text": "onboarding", "start_timestamp": { "relative": 11.9 }, "end_timestamp": { "relative": 12.4 } },
+          { "text": "docs.", "start_timestamp": { "relative": 12.4 }, "end_timestamp": { "relative": 12.9 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "bot.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-12-01T10:05:00Z" }
+    }
+  }
+]

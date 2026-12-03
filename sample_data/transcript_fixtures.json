@@ -1,0 +1,65 @@
+{
+  "perfect_streams": {
+    "participants": [
+      { "platform_participant_id": "p1", "display_name": "Anchal Keshri", "email": "anchal@vinxa.ai", "is_host": true },
+      { "platform_participant_id": "p2", "display_name": "Rohan Verma", "email": "rohan@vinxa.ai", "is_host": false },
+      { "platform_participant_id": "p-bot", "display_name": "Vinxa Notetaker", "is_bot": true }
+    ],
+    "utterances": [
+      { "platform_participant_id": "p1", "participant_name": "Anchal Keshri", "has_separate_stream": true, "start_ms": 1000, "end_ms": 3500, "text": "Let us review the Q4 launch checklist.", "expected_speaker": "Anchal Keshri" },
+      { "platform_participant_id": "p-bot", "participant_name": "Vinxa Notetaker", "is_bot": true, "start_ms": 3600, "end_ms": 4000, "text": "Recording started.", "expected_speaker": "__EXCLUDED__" },
+      { "platform_participant_id": "p2", "participant_name": "Rohan Verma", "has_separate_stream": true, "start_ms": 4100, "end_ms": 6800, "text": "All backend migrations are green.", "expected_speaker": "Rohan Verma" }
+    ]
+  },
+  "mixed_stream_active_speaker": {
+    "participants": [
+      { "platform_participant_id": "p1", "display_name": "Priya Nair", "email": "priya@vinxa.ai" },
+      { "platform_participant_id": "p2", "display_name": "Kabir Mehta", "email": "kabir@vinxa.ai" }
+    ],
+    "active_windows": [
+      { "start_ms": 0, "end_ms": 5000, "platform_participant_id": "p1", "display_name": "Priya Nair" },
+      { "start_ms": 5000, "end_ms": 10000, "platform_participant_id": "p2", "display_name": "Kabir Mehta" }
+    ],
+    "utterances": [
+      { "start_ms": 500, "end_ms": 4200, "text": "Design mocks are ready for review.", "expected_speaker": "Priya Nair" },
+      { "start_ms": 5300, "end_ms": 9100, "text": "Great, I will wire the Tailwind components.", "expected_speaker": "Kabir Mehta" }
+    ]
+  },
+  "shared_device_machine_labels": {
+    "participants": [
+      { "platform_participant_id": "room-1-a", "display_name": "Aarav Shah", "email": "aarav@vinxa.ai" },
+      { "platform_participant_id": "room-1-b", "display_name": "Meera Iyer", "email": "meera@vinxa.ai" }
+    ],
+    "active_windows": [
+      { "start_ms": 1000, "end_ms": 6000, "platform_participant_id": "room-1-a", "display_name": "Aarav Shah" },
+      { "start_ms": 6500, "end_ms": 11000, "platform_participant_id": "room-1-b", "display_name": "Meera Iyer" }
+    ],
+    "utterances": [
+      { "diarization_label": "A", "start_ms": 1200, "end_ms": 4800, "text": "Our latency target is under 200ms.", "expected_speaker": "Aarav Shah" },
+      { "diarization_label": "B", "start_ms": 6800, "end_ms": 10200, "text": "We can cache embeddings in Redis.", "expected_speaker": "Meera Iyer" },
+      { "diarization_label": "C", "start_ms": 12000, "end_ms": 14000, "text": "Agreed from the conference room.", "expected_speaker": "Speaker C" }
+    ]
+  },
+  "rejoining_and_duplicates": {
+    "participants": [
+      { "platform_participant_id": "rahul-1", "display_name": "Rahul", "email": "rahul.k@vinxa.ai" },
+      { "platform_participant_id": "rahul-1-rejoin", "display_name": "Rahul", "email": "rahul.k@vinxa.ai" },
+      { "platform_participant_id": "rahul-2", "display_name": "Rahul", "email": "rahul.s@vinxa.ai" }
+    ],
+    "utterances": [
+      { "platform_participant_id": "rahul-1-rejoin", "participant_name": "Rahul", "has_separate_stream": true, "start_ms": 1000, "end_ms": 3000, "text": "Sorry my wifi dropped.", "expected_speaker": "Rahul" },
+      { "platform_participant_id": "rahul-2", "participant_name": "Rahul", "has_separate_stream": true, "start_ms": 3500, "end_ms": 5500, "text": "No worries, continuing on the API.", "expected_speaker": "Rahul (2)" }
+    ]
+  },
+  "heavy_interruptions_and_backchannels": {
+    "segments": [
+      { "speaker_name": "Anchal Keshri", "start_ms": 1000, "end_ms": 4000, "text": "We should deploy the" },
+      { "speaker_name": "Rohan Verma", "start_ms": 2200, "end_ms": 2900, "text": "yeah" },
+      { "speaker_name": "Anchal Keshri", "start_ms": 4100, "end_ms": 6500, "text": "hybrid retriever tonight." },
+      { "speaker_name": "Priya Nair", "start_ms": 7000, "end_ms": 10000, "text": "Wait, let's check the pgvector index first." },
+      { "speaker_name": "Rohan Verma", "start_ms": 8800, "end_ms": 11500, "text": "Hold on, I already benchmarked HNSW!" },
+      { "speaker_name": "Anchal Keshri", "start_ms": 12000, "end_ms": 16000, "text": "Let us walk through the benchmark numbers together right now." },
+      { "speaker_name": "Priya Nair", "start_ms": 12500, "end_ms": 15800, "text": "Yes I have the latency chart open on my screen too." }
+    ]
+  }
+}

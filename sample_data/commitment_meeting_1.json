@@ -1,0 +1,101 @@
+[
+  {
+    "event": "bot.in_call_recording",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_call_recording", "sub_code": null, "updated_at": "2026-11-23T10:00:00Z" }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri", "is_host": true },
+        "timestamp": { "relative": 1.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma", "is_host": false },
+        "timestamp": { "relative": 2.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair", "is_host": false },
+        "timestamp": { "relative": 3.0 }
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri" },
+        "words": [
+          { "text": "Let's", "start_timestamp": { "relative": 5.0 }, "end_timestamp": { "relative": 5.3 } },
+          { "text": "review", "start_timestamp": { "relative": 5.3 }, "end_timestamp": { "relative": 5.7 } },
+          { "text": "our", "start_timestamp": { "relative": 5.7 }, "end_timestamp": { "relative": 5.9 } },
+          { "text": "weekly", "start_timestamp": { "relative": 5.9 }, "end_timestamp": { "relative": 6.3 } },
+          { "text": "targets.", "start_timestamp": { "relative": 6.3 }, "end_timestamp": { "relative": 6.9 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma" },
+        "words": [
+          { "text": "I'll", "start_timestamp": { "relative": 10.0 }, "end_timestamp": { "relative": 10.3 } },
+          { "text": "send", "start_timestamp": { "relative": 10.3 }, "end_timestamp": { "relative": 10.6 } },
+          { "text": "the", "start_timestamp": { "relative": 10.6 }, "end_timestamp": { "relative": 10.8 } },
+          { "text": "budget", "start_timestamp": { "relative": 10.8 }, "end_timestamp": { "relative": 11.2 } },
+          { "text": "report", "start_timestamp": { "relative": 11.2 }, "end_timestamp": { "relative": 11.6 } },
+          { "text": "by", "start_timestamp": { "relative": 11.6 }, "end_timestamp": { "relative": 11.8 } },
+          { "text": "Friday.", "start_timestamp": { "relative": 11.8 }, "end_timestamp": { "relative": 12.4 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair" },
+        "words": [
+          { "text": "I", "start_timestamp": { "relative": 16.0 }, "end_timestamp": { "relative": 16.2 } },
+          { "text": "will", "start_timestamp": { "relative": 16.2 }, "end_timestamp": { "relative": 16.5 } },
+          { "text": "check", "start_timestamp": { "relative": 16.5 }, "end_timestamp": { "relative": 16.8 } },
+          { "text": "with", "start_timestamp": { "relative": 16.8 }, "end_timestamp": { "relative": 17.1 } },
+          { "text": "legal", "start_timestamp": { "relative": 17.1 }, "end_timestamp": { "relative": 17.5 } },
+          { "text": "on", "start_timestamp": { "relative": 17.5 }, "end_timestamp": { "relative": 17.7 } },
+          { "text": "contract", "start_timestamp": { "relative": 17.7 }, "end_timestamp": { "relative": 18.2 } },
+          { "text": "terms", "start_timestamp": { "relative": 18.2 }, "end_timestamp": { "relative": 18.6 } },
+          { "text": "by", "start_timestamp": { "relative": 18.6 }, "end_timestamp": { "relative": 18.8 } },
+          { "text": "Wednesday.", "start_timestamp": { "relative": 18.8 }, "end_timestamp": { "relative": 19.5 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "bot.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-11-23T10:05:00Z" }
+    }
+  }
+]

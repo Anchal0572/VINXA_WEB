@@ -1,0 +1,105 @@
+[
+  {
+    "event": "bot.in_call_recording",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_call_recording", "sub_code": null, "updated_at": "2026-12-01T11:00:00Z" }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri", "is_host": true },
+        "timestamp": { "relative": 1.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma", "is_host": false },
+        "timestamp": { "relative": 2.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair", "is_host": false },
+        "timestamp": { "relative": 3.0 }
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri" },
+        "words": [
+          { "text": "Aaj", "start_timestamp": { "relative": 5.0 }, "end_timestamp": { "relative": 5.3 } },
+          { "text": "hum", "start_timestamp": { "relative": 5.3 }, "end_timestamp": { "relative": 5.6 } },
+          { "text": "pgvector", "start_timestamp": { "relative": 5.6 }, "end_timestamp": { "relative": 6.2 } },
+          { "text": "latency", "start_timestamp": { "relative": 6.2 }, "end_timestamp": { "relative": 6.7 } },
+          { "text": "500ms", "start_timestamp": { "relative": 6.7 }, "end_timestamp": { "relative": 7.2 } },
+          { "text": "se", "start_timestamp": { "relative": 7.2 }, "end_timestamp": { "relative": 7.4 } },
+          { "text": "kam", "start_timestamp": { "relative": 7.4 }, "end_timestamp": { "relative": 7.7 } },
+          { "text": "karne", "start_timestamp": { "relative": 7.7 }, "end_timestamp": { "relative": 8.0 } },
+          { "text": "ka", "start_timestamp": { "relative": 8.0 }, "end_timestamp": { "relative": 8.2 } },
+          { "text": "plan", "start_timestamp": { "relative": 8.2 }, "end_timestamp": { "relative": 8.6 } },
+          { "text": "finalize", "start_timestamp": { "relative": 8.6 }, "end_timestamp": { "relative": 9.1 } },
+          { "text": "karenge.", "start_timestamp": { "relative": 9.1 }, "end_timestamp": { "relative": 9.6 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma" },
+        "words": [
+          { "text": "Haan,", "start_timestamp": { "relative": 11.0 }, "end_timestamp": { "relative": 11.4 } },
+          { "text": "Rohan", "start_timestamp": { "relative": 11.4 }, "end_timestamp": { "relative": 11.8 } },
+          { "text": "kal", "start_timestamp": { "relative": 11.8 }, "end_timestamp": { "relative": 12.1 } },
+          { "text": "HNSW", "start_timestamp": { "relative": 12.1 }, "end_timestamp": { "relative": 12.6 } },
+          { "text": "benchmark", "start_timestamp": { "relative": 12.6 }, "end_timestamp": { "relative": 13.1 } },
+          { "text": "bhej", "start_timestamp": { "relative": 13.1 }, "end_timestamp": { "relative": 13.5 } },
+          { "text": "dega.", "start_timestamp": { "relative": 13.5 }, "end_timestamp": { "relative": 13.9 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair" },
+        "words": [
+          { "text": "Kya", "start_timestamp": { "relative": 16.0 }, "end_timestamp": { "relative": 16.3 } },
+          { "text": "2026", "start_timestamp": { "relative": 16.3 }, "end_timestamp": { "relative": 16.7 } },
+          { "text": "compliance", "start_timestamp": { "relative": 16.7 }, "end_timestamp": { "relative": 17.3 } },
+          { "text": "audit", "start_timestamp": { "relative": 17.3 }, "end_timestamp": { "relative": 17.7 } },
+          { "text": "budget", "start_timestamp": { "relative": 17.7 }, "end_timestamp": { "relative": 18.1 } },
+          { "text": "approved", "start_timestamp": { "relative": 18.1 }, "end_timestamp": { "relative": 18.6 } },
+          { "text": "hai?", "start_timestamp": { "relative": 18.6 }, "end_timestamp": { "relative": 19.0 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "bot.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-12-01T11:05:00Z" }
+    }
+  }
+]

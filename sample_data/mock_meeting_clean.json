@@ -1,0 +1,129 @@
+[
+  {
+    "event": "bot.joining_call",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "joining_call", "sub_code": null, "updated_at": "2026-11-30T10:00:00Z" }
+    }
+  },
+  {
+    "event": "bot.in_waiting_room",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_waiting_room", "sub_code": null, "updated_at": "2026-11-30T10:00:05Z" }
+    }
+  },
+  {
+    "event": "bot.in_call_recording",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "in_call_recording", "sub_code": null, "updated_at": "2026-11-30T10:00:12Z" }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri", "is_host": true },
+        "timestamp": { "relative": 1.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma", "is_host": false },
+        "timestamp": { "relative": 2.0 }
+      }
+    }
+  },
+  {
+    "event": "participant_events.join",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair", "is_host": false },
+        "timestamp": { "relative": 3.0 }
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-anchal", "name": "Anchal Keshri" },
+        "words": [
+          { "text": "Welcome", "start_timestamp": { "relative": 5.0 }, "end_timestamp": { "relative": 5.4 } },
+          { "text": "everyone,", "start_timestamp": { "relative": 5.4 }, "end_timestamp": { "relative": 5.9 } },
+          { "text": "let's", "start_timestamp": { "relative": 6.0 }, "end_timestamp": { "relative": 6.3 } },
+          { "text": "finalize", "start_timestamp": { "relative": 6.3 }, "end_timestamp": { "relative": 6.8 } },
+          { "text": "the", "start_timestamp": { "relative": 6.8 }, "end_timestamp": { "relative": 7.0 } },
+          { "text": "speaker", "start_timestamp": { "relative": 7.0 }, "end_timestamp": { "relative": 7.4 } },
+          { "text": "diarization", "start_timestamp": { "relative": 7.4 }, "end_timestamp": { "relative": 8.0 } },
+          { "text": "pipeline.", "start_timestamp": { "relative": 8.0 }, "end_timestamp": { "relative": 8.5 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-rohan", "name": "Rohan Verma" },
+        "words": [
+          { "text": "I'll", "start_timestamp": { "relative": 9.2 }, "end_timestamp": { "relative": 9.5 } },
+          { "text": "ship", "start_timestamp": { "relative": 9.5 }, "end_timestamp": { "relative": 9.8 } },
+          { "text": "the", "start_timestamp": { "relative": 9.8 }, "end_timestamp": { "relative": 10.0 } },
+          { "text": "pgvector", "start_timestamp": { "relative": 10.0 }, "end_timestamp": { "relative": 10.6 } },
+          { "text": "hybrid", "start_timestamp": { "relative": 10.6 }, "end_timestamp": { "relative": 11.0 } },
+          { "text": "retriever", "start_timestamp": { "relative": 11.0 }, "end_timestamp": { "relative": 11.5 } },
+          { "text": "by", "start_timestamp": { "relative": 11.5 }, "end_timestamp": { "relative": 11.7 } },
+          { "text": "Friday.", "start_timestamp": { "relative": 11.7 }, "end_timestamp": { "relative": 12.2 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "transcript.data",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": {
+        "participant": { "id": "p-priya", "name": "Priya Nair" },
+        "words": [
+          { "text": "Great,", "start_timestamp": { "relative": 13.0 }, "end_timestamp": { "relative": 13.4 } },
+          { "text": "I'll", "start_timestamp": { "relative": 13.4 }, "end_timestamp": { "relative": 13.7 } },
+          { "text": "prepare", "start_timestamp": { "relative": 13.7 }, "end_timestamp": { "relative": 14.1 } },
+          { "text": "the", "start_timestamp": { "relative": 14.1 }, "end_timestamp": { "relative": 14.3 } },
+          { "text": "demo", "start_timestamp": { "relative": 14.3 }, "end_timestamp": { "relative": 14.7 } },
+          { "text": "deck.", "start_timestamp": { "relative": 14.7 }, "end_timestamp": { "relative": 15.1 } }
+        ]
+      }
+    }
+  },
+  {
+    "event": "bot.call_ended",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "call_ended", "sub_code": null, "updated_at": "2026-11-30T10:05:00Z" }
+    }
+  },
+  {
+    "event": "bot.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-11-30T10:05:10Z" }
+    }
+  },
+  {
+    "event": "transcript.done",
+    "data": {
+      "bot": { "id": "__BOT_ID__" },
+      "data": { "code": "done", "sub_code": null, "updated_at": "2026-11-30T10:05:12Z" }
+    }
+  }
+]

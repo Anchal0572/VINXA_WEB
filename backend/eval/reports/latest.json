@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-02T20:03:22.936116+00:00",
+  "diarization": [
+    {
+      "strategy": "mixed_stream_only",
+      "segment_accuracy": 0.0,
+      "word_accuracy": 0.0,
+      "der_error": 1.0,
+      "overlap_precision": 1.0,
+      "overlap_recall": 1.0,
+      "overlap_f1": 1.0
+    },
+    {
+      "strategy": "active_speaker_only",
+      "segment_accuracy": 0.5,
+      "word_accuracy": 0.5217,
+      "der_error": 0.4783,
+      "overlap_precision": 0.0,
+      "overlap_recall": 0.0,
+      "overlap_f1": 0.0
+    },
+    {
+      "strategy": "perfect_stream_only",
+      "segment_accuracy": 0.75,
+      "word_accuracy": 0.7391,
+      "der_error": 0.2609,
+      "overlap_precision": 1.0,
+      "overlap_recall": 1.0,
+      "overlap_f1": 1.0
+    },
+    {
+      "strategy": "vinxa_hybrid",
+      "segment_accuracy": 1.0,
+      "word_accuracy": 1.0,
+      "der_error": 0.0,
+      "overlap_precision": 1.0,
+      "overlap_recall": 1.0,
+      "overlap_f1": 1.0
+    }
+  ],
+  "retrieval": {
+    "total_questions": 32,
+    "answerable_count": 27,
+    "unanswerable_count": 5,
+    "citation_accuracy": 1.0,
+    "answer_faithfulness": 1.0,
+    "not_found_correctness": 1.0,
+    "ablations": [
+      {
+        "mode": "vector_only",
+        "recall_at_5": 0.4074,
+        "mrr": 0.2111
+      },
+      {
+        "mode": "keyword_only",
+        "recall_at_5": 1.0,
+        "mrr": 0.9815
+      },
+      {
+        "mode": "hybrid_rrf",
+        "recall_at_5": 1.0,
+        "mrr": 0.7864
+      },
+      {
+        "mode": "hybrid_rerank",
+        "recall_at_5": 1.0,
+        "mrr": 0.963
+      },
+      {
+        "mode": "summary_first_hybrid",
+        "recall_at_5": 0.963,
+        "mrr": 0.9198
+      }
+    ]
+  },
+  "latency": {
+    "ingest_1hr_p50_ms": 3.88,
+    "ingest_1hr_p95_ms": 6.35,
+    "retrieval_p50_ms": 38.14,
+    "retrieval_p95_ms": 60.64,
+    "ttft_p50_ms": 0.38,
+    "ttft_p95_ms": 0.43,
+    "avg_tokens_per_question": 283.6
+  }
+}
