@@ -175,7 +175,7 @@ export function BrowserRecorder() {
       }
       if (meetingId) {
         await api.stopBrowserSession(meetingId);
-        toast("Recording stopped — summary & notes ready!");
+        toast("Recording stopped — summary & PDF email sent automatically!");
         router.push(`/meetings/${meetingId}`);
       }
     } catch (err) {

@@ -85,30 +85,38 @@ def _upsert_browser_segment(
     return seg
 
 
+_FINALIZE_LOCKS: dict[uuid.UUID, asyncio.Lock] = {}
+
+
 async def _finalize_browser_meeting(db: Session, meeting: Meeting) -> None:
-    if meeting.status == MeetingStatus.COMPLETED:
-        return
-    meeting.status = MeetingStatus.PROCESSING
-    meeting.ended_at = datetime.now(UTC)
-    if meeting.started_at:
-        meeting.duration_sec = max(1, int((meeting.ended_at - meeting.started_at).total_seconds()))
-    db.commit()
+    lock = _FINALIZE_LOCKS.setdefault(meeting.id, asyncio.Lock())
+    async with lock:
+        db.refresh(meeting)
+        if meeting.status == MeetingStatus.COMPLETED:
+            return
+        meeting.status = MeetingStatus.PROCESSING
+        meeting.ended_at = datetime.now(UTC)
+        if meeting.started_at:
+            meeting.duration_sec = max(
+                1, int((meeting.ended_at - meeting.started_at).total_seconds())
+            )
+        db.commit()
 
-    try:
-        await generate_meeting_insights(db, meeting)
-        await index_meeting(db, meeting)
-        await extract_commitments_for_meeting(db, meeting)
-        await evaluate_commitments_followup(db, meeting)
-        await generate_followup_drafts(
-            db,
-            meeting,
-            auto_send_after_meeting=not get_settings().MOCK_MODE,
-        )
-    except Exception as exc:
-        logger.warning("Browser meeting post-processing warning for %s: %s", meeting.id, exc)
+        try:
+            await generate_meeting_insights(db, meeting)
+            await index_meeting(db, meeting)
+            await extract_commitments_for_meeting(db, meeting)
+            await evaluate_commitments_followup(db, meeting)
+            await generate_followup_drafts(
+                db,
+                meeting,
+                auto_send_after_meeting=not get_settings().MOCK_MODE,
+            )
+        except Exception as exc:
+            logger.warning("Browser meeting post-processing warning for %s: %s", meeting.id, exc)
 
-    meeting.status = MeetingStatus.COMPLETED
-    db.commit()
+        meeting.status = MeetingStatus.COMPLETED
+        db.commit()
 
 
 @router.post(
