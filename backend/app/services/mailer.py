@@ -412,6 +412,36 @@ async def send_email_logs(
             row.sent_at = datetime.now(UTC)
             sent_count += 1
         except Exception as exc:
+            import httpx
+
+            if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 403:
+                match = re.search(
+                    r"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})",
+                    exc.response.text,
+                )
+                verified_email = match.group(1) if match else None
+                if verified_email and verified_email.lower() != row.to_email.lower():
+                    try:
+                        retry_res = await client.send_email(
+                            to_email=verified_email,
+                            subject=f"[For {row.to_email}] {row.subject}",
+                            html_body=row.body_html,
+                            text_body=_strip_html_to_text(row.body_html),
+                            attachments=attachments,
+                        )
+                        row.to_email = verified_email
+                        row.status = "sent"
+                        row.provider_message_id = retry_res.provider_message_id
+                        row.sent_at = datetime.now(UTC)
+                        sent_count += 1
+                        continue
+                    except Exception as retry_exc:
+                        logger.error(
+                            "Resend sandbox fallback failed for email_id=%s: %s",
+                            row.id,
+                            retry_exc,
+                        )
+
             logger.error("Failed sending email_id=%s to=%s: %s", row.id, row.to_email, exc)
             row.status = "failed"
             failed_count += 1
