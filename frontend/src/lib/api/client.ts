@@ -436,7 +436,13 @@ export const api = {
   },
   listAdminJobs: async (status?: string): Promise<JobsPageResponse> => {
     if (USE_MOCK) {
-      return { total: 0, limit: 50, offset: 0, counts_by_status: {}, items: [] };
+      return {
+        total: 0,
+        limit: 50,
+        offset: 0,
+        counts_by_status: {},
+        items: [],
+      };
     }
     const qs = status ? `?status=${encodeURIComponent(status)}` : "";
     return apiFetch<JobsPageResponse>(`/api/admin/jobs${qs}`);
@@ -470,7 +476,11 @@ export const api = {
   },
   getMeetingBrief: async (meetingId: string): Promise<MeetingBriefResponse> => {
     if (USE_MOCK) {
-      return { meeting_id: meetingId, meeting_title: "Mock Meeting", commitments: [] };
+      return {
+        meeting_id: meetingId,
+        meeting_title: "Mock Meeting",
+        commitments: [],
+      };
     }
     return apiFetch<MeetingBriefResponse>(`/api/meetings/${meetingId}/brief`);
   },

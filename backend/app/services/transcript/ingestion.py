@@ -105,11 +105,7 @@ def ingest_realtime_utterance(
         if isinstance(participant_info, dict) and participant_info.get("id") is not None
         else None
     )
-    raw_name = (
-        str(participant_info.get("name") or "")
-        if isinstance(participant_info, dict)
-        else ""
-    )
+    raw_name = str(participant_info.get("name") or "") if isinstance(participant_info, dict) else ""
 
     if is_bot_participant(raw_name):
         return None
@@ -214,9 +210,7 @@ def reconcile_and_finalize_transcript(
     """Reconcile transcript segments, run overlap detection, and compute meeting_stats."""
     if async_items:
         # Replace real-time segments with authoritative async transcript from Recall
-        db.execute(
-            delete(TranscriptSegment).where(TranscriptSegment.meeting_id == meeting.id)
-        )
+        db.execute(delete(TranscriptSegment).where(TranscriptSegment.meeting_id == meeting.id))
         db.commit()
 
         raw_utterances: list[RawUtterance] = []

@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api, type JobRunRead, type JobsPageResponse } from "@/lib/api/client";
 
-const STATUS_BADGE_VARIANT: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
+const STATUS_BADGE_VARIANT: Record<
+  string,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
   succeeded: "default",
   running: "secondary",
   queued: "outline",
@@ -60,34 +63,46 @@ export default function AdminJobsPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Admin Job Queue</h1>
+            <h1 className="text-2xl font-bold tracking-tight">
+              Admin Job Queue
+            </h1>
             <p className="text-sm text-muted-foreground">
-              Monitor background worker runs, dead-letter queue items, and retry failed jobs.
+              Monitor background worker runs, dead-letter queue items, and retry
+              failed jobs.
             </p>
           </div>
-          <Button variant="outline" size="sm" onClick={() => void loadJobs()} disabled={loading}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => void loadJobs()}
+            disabled={loading}
+          >
             <RefreshCw className="mr-2 h-4 w-4" />
             Refresh
           </Button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {["queued", "running", "succeeded", "failed", "dead_letter"].map((key) => (
-            <Card
-              key={key}
-              className="cursor-pointer transition-colors hover:border-primary"
-              onClick={() => setStatusFilter((prev) => (prev === key ? "" : key))}
-            >
-              <CardHeader className="pb-2">
-                <CardTitle className="text-xs font-medium uppercase text-muted-foreground">
-                  {key.replace("_", " ")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{counts[key] ?? 0}</div>
-              </CardContent>
-            </Card>
-          ))}
+          {["queued", "running", "succeeded", "failed", "dead_letter"].map(
+            (key) => (
+              <Card
+                key={key}
+                className="cursor-pointer transition-colors hover:border-primary"
+                onClick={() =>
+                  setStatusFilter((prev) => (prev === key ? "" : key))
+                }
+              >
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-xs font-medium uppercase text-muted-foreground">
+                    {key.replace("_", " ")}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{counts[key] ?? 0}</div>
+                </CardContent>
+              </Card>
+            )
+          )}
         </div>
 
         {error && (
@@ -102,7 +117,11 @@ export default function AdminJobsPage() {
               Job Runs {statusFilter ? `(${statusFilter})` : ""}
             </CardTitle>
             {statusFilter && (
-              <Button variant="outline" size="sm" onClick={() => setStatusFilter("")}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setStatusFilter("")}
+              >
                 Clear filter
               </Button>
             )}
@@ -111,7 +130,9 @@ export default function AdminJobsPage() {
             {loading && !data ? (
               <p className="text-sm text-muted-foreground">Loading jobs...</p>
             ) : !data || data.items.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No background jobs recorded yet.</p>
+              <p className="text-sm text-muted-foreground">
+                No background jobs recorded yet.
+              </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
@@ -130,10 +151,16 @@ export default function AdminJobsPage() {
                       <tr key={job.id} className="border-b last:border-0">
                         <td className="py-2.5 pr-4 font-medium">
                           <div>{job.job_name}</div>
-                          <div className="text-xs text-muted-foreground">{job.idempotency_key}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {job.idempotency_key}
+                          </div>
                         </td>
                         <td className="py-2.5 pr-4">
-                          <Badge variant={STATUS_BADGE_VARIANT[job.status] || "outline"}>
+                          <Badge
+                            variant={
+                              STATUS_BADGE_VARIANT[job.status] || "outline"
+                            }
+                          >
                             {job.status}
                           </Badge>
                         </td>
@@ -147,7 +174,8 @@ export default function AdminJobsPage() {
                           {new Date(job.created_at).toLocaleString()}
                         </td>
                         <td className="py-2.5 text-right">
-                          {(job.status === "failed" || job.status === "dead_letter") && (
+                          {(job.status === "failed" ||
+                            job.status === "dead_letter") && (
                             <Button
                               size="sm"
                               variant="outline"

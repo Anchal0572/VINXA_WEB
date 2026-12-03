@@ -155,9 +155,7 @@ def detect_and_resolve_overlaps(
         overlap_type = _classify_cluster(cluster)
         group_id = uuid.uuid4()
 
-        p_ids = list(
-            {s.participant_id for s in cluster if s.participant_id is not None}
-        )
+        p_ids = list({s.participant_id for s in cluster if s.participant_id is not None})
         groups.append(
             OverlapGroupResult(
                 id=group_id,

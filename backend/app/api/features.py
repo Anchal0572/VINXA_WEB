@@ -174,10 +174,19 @@ def access_shared_meeting_endpoint(
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
 
     return {
-        "meeting": {"id": str(meeting.id), "title": meeting.title, "platform": meeting.platform.value},
+        "meeting": {
+            "id": str(meeting.id),
+            "title": meeting.title,
+            "platform": meeting.platform.value,
+        },
         "summary": {"tldr": summary.tldr} if summary else None,
         "segments": [
-            {"speaker_name": s.speaker_name, "start_ms": s.start_ms, "end_ms": s.end_ms, "text": s.text}
+            {
+                "speaker_name": s.speaker_name,
+                "start_ms": s.start_ms,
+                "end_ms": s.end_ms,
+                "text": s.text,
+            }
             for s in segments
         ],
     }

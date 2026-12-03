@@ -64,9 +64,10 @@ def fetch_shared_meeting(
         raise LookupError("Share link not found.")
     if share.expires_at is not None and share.expires_at < datetime.now(UTC):
         raise PermissionError("Share link has expired.")
-    if share.password_hash is not None:
-        if not password or not _verify_share_password(password, share.password_hash):
-            raise PermissionError("Password required or incorrect.")
+    if share.password_hash is not None and (
+        not password or not _verify_share_password(password, share.password_hash)
+    ):
+        raise PermissionError("Password required or incorrect.")
 
     meeting = db.get(Meeting, share.meeting_id)
     if meeting is None:

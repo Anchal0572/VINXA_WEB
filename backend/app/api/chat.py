@@ -233,9 +233,7 @@ async def send_chat_message_endpoint(
             )
         await _set_cached_answer(cache_key, generated)
 
-    citations_json: list[dict[str, Any]] = [
-        c.model_dump(mode="json") for c in generated.citations
-    ]
+    citations_json: list[dict[str, Any]] = [c.model_dump(mode="json") for c in generated.citations]
     debug_payload = dict(generated.retrieval_debug)
     debug_payload["cache_hit"] = cache_hit
 

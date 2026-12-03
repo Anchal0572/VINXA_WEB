@@ -34,25 +34,117 @@ def _build_synthetic_suite() -> tuple[
     list[EvalSample],
 ]:
     participants = [
-        ParticipantRecord(id=uuid.uuid4(), platform_participant_id="p1", display_name="Anchal Keshri"),
-        ParticipantRecord(id=uuid.uuid4(), platform_participant_id="p2", display_name="Rohan Verma"),
+        ParticipantRecord(
+            id=uuid.uuid4(), platform_participant_id="p1", display_name="Anchal Keshri"
+        ),
+        ParticipantRecord(
+            id=uuid.uuid4(), platform_participant_id="p2", display_name="Rohan Verma"
+        ),
         ParticipantRecord(id=uuid.uuid4(), platform_participant_id="p3", display_name="Priya Nair"),
     ]
     active_windows = [
-        ActiveSpeakerWindow(start_ms=0, end_ms=5000, platform_participant_id="p1", display_name="Anchal Keshri"),
-        ActiveSpeakerWindow(start_ms=5000, end_ms=10000, platform_participant_id="p2", display_name="Rohan Verma"),
-        ActiveSpeakerWindow(start_ms=10000, end_ms=16000, platform_participant_id="p3", display_name="Priya Nair"),
-        ActiveSpeakerWindow(start_ms=16000, end_ms=22000, platform_participant_id="p1", display_name="Anchal Keshri"),
+        ActiveSpeakerWindow(
+            start_ms=0, end_ms=5000, platform_participant_id="p1", display_name="Anchal Keshri"
+        ),
+        ActiveSpeakerWindow(
+            start_ms=5000, end_ms=10000, platform_participant_id="p2", display_name="Rohan Verma"
+        ),
+        ActiveSpeakerWindow(
+            start_ms=10000, end_ms=16000, platform_participant_id="p3", display_name="Priya Nair"
+        ),
+        ActiveSpeakerWindow(
+            start_ms=16000, end_ms=22000, platform_participant_id="p1", display_name="Anchal Keshri"
+        ),
     ]
     samples = [
-        EvalSample(500, 4200, "Let us review the diarization pipeline.", "Anchal Keshri", False, "p1", "Anchal Keshri", True, "A"),
-        EvalSample(5200, 9200, "I benchmarked pgvector HNSW at 90ms.", "Rohan Verma", True, "p2", "Rohan Verma", True, "B"),
-        EvalSample(8100, 11800, "Starter tier is $29 per seat.", "Priya Nair", True, "p3", "Priya Nair", True, "C"),
-        EvalSample(12200, 15500, "Enterprise gets a 20% annual discount.", "Priya Nair", False, None, None, False, "C"),
-        EvalSample(16200, 19500, "Great, let us ship on Friday.", "Anchal Keshri", True, None, None, False, None),
-        EvalSample(18400, 21200, "Agreed, demo deck is ready.", "Rohan Verma", True, "p2", "Rohan Verma", True, "B"),
-        EvalSample(22000, 25000, "We also verified Svix HMAC signatures.", "Rohan Verma", False, "p2", "Rohan Verma", True, "B"),
-        EvalSample(25500, 28500, "And Resend handles follow-up emails.", "Anchal Keshri", False, "p1", "Anchal Keshri", True, "A"),
+        EvalSample(
+            500,
+            4200,
+            "Let us review the diarization pipeline.",
+            "Anchal Keshri",
+            False,
+            "p1",
+            "Anchal Keshri",
+            True,
+            "A",
+        ),
+        EvalSample(
+            5200,
+            9200,
+            "I benchmarked pgvector HNSW at 90ms.",
+            "Rohan Verma",
+            True,
+            "p2",
+            "Rohan Verma",
+            True,
+            "B",
+        ),
+        EvalSample(
+            8100,
+            11800,
+            "Starter tier is $29 per seat.",
+            "Priya Nair",
+            True,
+            "p3",
+            "Priya Nair",
+            True,
+            "C",
+        ),
+        EvalSample(
+            12200,
+            15500,
+            "Enterprise gets a 20% annual discount.",
+            "Priya Nair",
+            False,
+            None,
+            None,
+            False,
+            "C",
+        ),
+        EvalSample(
+            16200,
+            19500,
+            "Great, let us ship on Friday.",
+            "Anchal Keshri",
+            True,
+            None,
+            None,
+            False,
+            None,
+        ),
+        EvalSample(
+            18400,
+            21200,
+            "Agreed, demo deck is ready.",
+            "Rohan Verma",
+            True,
+            "p2",
+            "Rohan Verma",
+            True,
+            "B",
+        ),
+        EvalSample(
+            22000,
+            25000,
+            "We also verified Svix HMAC signatures.",
+            "Rohan Verma",
+            False,
+            "p2",
+            "Rohan Verma",
+            True,
+            "B",
+        ),
+        EvalSample(
+            25500,
+            28500,
+            "And Resend handles follow-up emails.",
+            "Anchal Keshri",
+            False,
+            "p1",
+            "Anchal Keshri",
+            True,
+            "A",
+        ),
     ]
     return participants, active_windows, samples
 
@@ -178,8 +270,6 @@ def run_diarization_eval() -> list[dict[str, Any]]:
         ]
         _, groups = detect_and_resolve_overlaps(seg_likes, threshold_ms=300)
         ov_ids = {sid for g in groups for sid in g.segment_ids}
-        results.append(
-            _score_strategy(name, samples, preds, ov_ids, [sl.id for sl in seg_likes])
-        )
+        results.append(_score_strategy(name, samples, preds, ov_ids, [sl.id for sl in seg_likes]))
 
     return results

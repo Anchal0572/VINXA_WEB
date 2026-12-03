@@ -54,9 +54,7 @@ def get_meeting_for_user(
     owner_id: uuid.UUID,
 ) -> Meeting | None:
     """Fetch a meeting by ID scoped strictly to owner_id."""
-    return db.scalar(
-        select(Meeting).where(Meeting.id == meeting_id, Meeting.owner_id == owner_id)
-    )
+    return db.scalar(select(Meeting).where(Meeting.id == meeting_id, Meeting.owner_id == owner_id))
 
 
 def get_meeting_by_recall_bot_id(db: Session, recall_bot_id: str) -> Meeting | None:

@@ -16,7 +16,6 @@ from app.core.security import create_access_token, hash_password
 from app.db.session import SessionLocal, check_db_connection
 from app.main import app
 from app.models.enums import CommitmentStatus, MeetingPlatform, MeetingStatus
-from app.models.intelligence import Commitment
 from app.schemas.meeting import MeetingCreate
 from app.schemas.user import UserCreate
 from app.services.commitments import (

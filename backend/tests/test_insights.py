@@ -135,7 +135,9 @@ async def test_insights_mapreduce_persistence_and_api() -> None:
         )
         from app.core.security import create_access_token
 
-        client.headers.update({"Authorization": f"Bearer {create_access_token(user.id, user.email)}"})
+        client.headers.update(
+            {"Authorization": f"Bearer {create_access_token(user.id, user.email)}"}
+        )
         meeting = create_meeting(
             db,
             MeetingCreate(

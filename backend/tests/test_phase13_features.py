@@ -15,19 +15,17 @@ from app.clients.recall import RecallClient
 from app.core.security import create_access_token, hash_password
 from app.db.session import SessionLocal, check_db_connection
 from app.main import app
-from app.models.enums import MeetingPlatform, MeetingStatus, SpeakerSource
+from app.models.enums import MeetingPlatform, MeetingStatus
 from app.models.intelligence import Chunk
 from app.models.meeting import Participant, TranscriptSegment
-from app.schemas.meeting import MeetingCreate, ParticipantCreate, TranscriptSegmentCreate
+from app.schemas.meeting import MeetingCreate, ParticipantCreate
 from app.schemas.user import UserCreate
 from app.services.crud import (
     create_meeting,
     create_participant,
-    create_transcript_segment,
     create_user,
     delete_meeting,
 )
-from app.services.health_score import compute_detailed_health_score
 from app.services.insights import generate_meeting_insights
 from app.services.mailer import generate_followup_drafts
 from app.services.multilingual import (
@@ -38,7 +36,6 @@ from app.services.multilingual import (
 from app.services.pii import decrypt_pii_text, encrypt_pii_text, redact_pii_text
 from app.services.rag.indexer import index_meeting
 from app.services.recall_events import process_recall_event_payload
-from app.services.unanswered_questions import detect_unanswered_questions
 
 
 def _db_available() -> bool:
@@ -212,10 +209,26 @@ async def test_hinglish_health_unanswered_and_pii_end_to_end() -> None:
                         "data": {
                             "participant": {"id": "p1", "name": "Anchal Keshri"},
                             "words": [
-                                {"text": "Reach", "start_timestamp": {"relative": 1.0}, "end_timestamp": {"relative": 1.3}},
-                                {"text": "9876543210", "start_timestamp": {"relative": 1.3}, "end_timestamp": {"relative": 1.8}},
-                                {"text": "in", "start_timestamp": {"relative": 1.8}, "end_timestamp": {"relative": 2.0}},
-                                {"text": "2024.", "start_timestamp": {"relative": 2.0}, "end_timestamp": {"relative": 2.4}},
+                                {
+                                    "text": "Reach",
+                                    "start_timestamp": {"relative": 1.0},
+                                    "end_timestamp": {"relative": 1.3},
+                                },
+                                {
+                                    "text": "9876543210",
+                                    "start_timestamp": {"relative": 1.3},
+                                    "end_timestamp": {"relative": 1.8},
+                                },
+                                {
+                                    "text": "in",
+                                    "start_timestamp": {"relative": 1.8},
+                                    "end_timestamp": {"relative": 2.0},
+                                },
+                                {
+                                    "text": "2024.",
+                                    "start_timestamp": {"relative": 2.0},
+                                    "end_timestamp": {"relative": 2.4},
+                                },
                             ],
                         },
                     },

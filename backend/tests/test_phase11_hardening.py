@@ -20,11 +20,10 @@ from app.main import app
 from app.models.communication import JobRun
 from app.models.enums import MeetingPlatform, MeetingStatus, SpeakerSource
 from app.models.intelligence import ActionItem, Chunk, Summary
-from app.schemas.meeting import MeetingCreate, ParticipantCreate, TranscriptSegmentCreate
+from app.schemas.meeting import MeetingCreate, TranscriptSegmentCreate
 from app.schemas.user import UserCreate
 from app.services.crud import (
     create_meeting,
-    create_participant,
     create_transcript_segment,
     create_user,
     delete_meeting,
@@ -161,7 +160,10 @@ def test_auth_csrf_isolation_dlq_and_pagination() -> None:
     r_create = client_a.post(
         "/api/meetings",
         headers={"X-CSRF-Token": csrf_a},
-        json={"meeting_url": "https://meet.google.com/abc-defg-hij", "title": "User A Private Sync"},
+        json={
+            "meeting_url": "https://meet.google.com/abc-defg-hij",
+            "title": "User A Private Sync",
+        },
     )
     assert r_create.status_code == 201
     meeting_id = uuid.UUID(r_create.json()["id"])
@@ -230,7 +232,10 @@ def test_auth_csrf_isolation_dlq_and_pagination() -> None:
             ).status_code
             == 404
         )
-        assert all(m["id"] != str(meeting_id) for m in client_b.get("/api/meetings?limit=10&offset=0").json())
+        assert all(
+            m["id"] != str(meeting_id)
+            for m in client_b.get("/api/meetings?limit=10&offset=0").json()
+        )
         assert all(
             ai["meeting_id"] != str(meeting_id)
             for ai in client_b.get("/api/action-items?limit=10&offset=0").json()
@@ -418,6 +423,7 @@ async def test_rag_query_understanding_and_chunking_edge_cases() -> None:
 
     # Empty turns -> empty chunks
     from datetime import UTC, datetime
+
     from app.models.meeting import Meeting
 
     dummy_meeting = Meeting(

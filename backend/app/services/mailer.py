@@ -57,7 +57,9 @@ async def _generate_role_intro(
     try:
         import asyncio
 
-        intro = (await asyncio.wait_for(llm.generate_text(prompt, temperature=0.2), timeout=4.0)).strip()
+        intro = (
+            await asyncio.wait_for(llm.generate_text(prompt, temperature=0.2), timeout=4.0)
+        ).strip()
         if intro:
             return intro
     except Exception as exc:
@@ -114,7 +116,7 @@ def _render_followup_html(
         "".join(
             f"<blockquote style='margin:8px 0;padding:8px 12px;border-left:3px solid #2563eb;"
             f"background:#f8fafc;color:#1e293b;'>"
-            f"\"{html.escape(q.text)}\" "
+            f'"{html.escape(q.text)}" '
             f"<span style='color:#64748b;font-size:12px;'>[{format_mm_ss(q.start_ms)}]</span>"
             f"</blockquote>"
             for q in quotes[:2]
@@ -249,9 +251,7 @@ async def generate_followup_drafts(
 
     for participant in non_bot_participants:
         target_email = (
-            participant.email.strip()
-            if participant.email and participant.email.strip()
-            else None
+            participant.email.strip() if participant.email and participant.email.strip() else None
         )
         if (
             not target_email
@@ -293,8 +293,7 @@ async def generate_followup_drafts(
         own_quotes = [
             s
             for s in segments
-            if s.participant_id == participant.id
-            or s.speaker_name.strip().lower() == p_name_lower
+            if s.participant_id == participant.id or s.speaker_name.strip().lower() == p_name_lower
         ]
         own_quotes.sort(key=lambda s: -len(s.text))
 
@@ -395,7 +394,9 @@ async def send_email_logs(
                 }
             ]
         except Exception as exc:
-            logger.warning("PDF attachment generation failed for meeting_id=%s: %s", meeting.id, exc)
+            logger.warning(
+                "PDF attachment generation failed for meeting_id=%s: %s", meeting.id, exc
+            )
 
     for row in targets:
         try:

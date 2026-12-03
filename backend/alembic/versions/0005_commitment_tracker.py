@@ -5,13 +5,15 @@ Revises: 0004_phase11_hardening
 Create Date: 2026-12-02 21:05:00.000000
 
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
 
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql
+
+from alembic import op
 
 revision: str = "0005_commitment_tracker"
 down_revision: str | None = "0004_phase11_hardening"

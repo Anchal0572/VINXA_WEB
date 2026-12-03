@@ -27,7 +27,11 @@ from app.services.transcript.speaker_resolution import (
     RawUtterance,
     SpeakerResolver,
 )
-from app.services.transcript.turns import TurnInput, compute_meeting_stats, merge_segments_into_turns
+from app.services.transcript.turns import (
+    TurnInput,
+    compute_meeting_stats,
+    merge_segments_into_turns,
+)
 
 FIXTURES_PATH = Path(__file__).resolve().parents[2] / "sample_data" / "transcript_fixtures.json"
 if not FIXTURES_PATH.exists():
@@ -131,7 +135,9 @@ def test_speaker_resolution_all_fixtures() -> None:
         correct += 1
 
     accuracy = (correct / total) * 100.0
-    print(f"\n[Phase 4 Fixture Report] Speaker Attribution Accuracy: {correct}/{total} ({accuracy:.1f}%)")
+    print(
+        f"\n[Phase 4 Fixture Report] Speaker Attribution Accuracy: {correct}/{total} ({accuracy:.1f}%)"
+    )
     assert accuracy == 100.0
 
 
@@ -209,7 +215,9 @@ def test_ingestion_partial_to_final_out_of_order_and_api() -> None:
         )
         from app.core.security import create_access_token
 
-        client.headers.update({"Authorization": f"Bearer {create_access_token(user.id, user.email)}"})
+        client.headers.update(
+            {"Authorization": f"Bearer {create_access_token(user.id, user.email)}"}
+        )
         meeting = create_meeting(
             db,
             MeetingCreate(
@@ -229,8 +237,16 @@ def test_ingestion_partial_to_final_out_of_order_and_api() -> None:
                 "provider_seq": 101,
                 "participant": {"id": "p1", "name": "Anchal Keshri"},
                 "words": [
-                    {"text": "Let's", "start_timestamp": {"relative": 1.0}, "end_timestamp": {"relative": 1.4}},
-                    {"text": "check", "start_timestamp": {"relative": 1.4}, "end_timestamp": {"relative": 1.8}},
+                    {
+                        "text": "Let's",
+                        "start_timestamp": {"relative": 1.0},
+                        "end_timestamp": {"relative": 1.4},
+                    },
+                    {
+                        "text": "check",
+                        "start_timestamp": {"relative": 1.4},
+                        "end_timestamp": {"relative": 1.8},
+                    },
                 ],
             },
             is_final=False,
@@ -242,9 +258,21 @@ def test_ingestion_partial_to_final_out_of_order_and_api() -> None:
                 "provider_seq": 101,
                 "participant": {"id": "p1", "name": "Anchal Keshri"},
                 "words": [
-                    {"text": "Let's", "start_timestamp": {"relative": 1.0}, "end_timestamp": {"relative": 1.4}},
-                    {"text": "check", "start_timestamp": {"relative": 1.4}, "end_timestamp": {"relative": 1.8}},
-                    {"text": "latency.", "start_timestamp": {"relative": 1.8}, "end_timestamp": {"relative": 2.8}},
+                    {
+                        "text": "Let's",
+                        "start_timestamp": {"relative": 1.0},
+                        "end_timestamp": {"relative": 1.4},
+                    },
+                    {
+                        "text": "check",
+                        "start_timestamp": {"relative": 1.4},
+                        "end_timestamp": {"relative": 1.8},
+                    },
+                    {
+                        "text": "latency.",
+                        "start_timestamp": {"relative": 1.8},
+                        "end_timestamp": {"relative": 2.8},
+                    },
                 ],
             },
             is_final=True,
@@ -257,7 +285,11 @@ def test_ingestion_partial_to_final_out_of_order_and_api() -> None:
                 "provider_seq": 101,
                 "participant": {"id": "p1", "name": "Anchal Keshri"},
                 "words": [
-                    {"text": "Let's", "start_timestamp": {"relative": 1.0}, "end_timestamp": {"relative": 1.4}},
+                    {
+                        "text": "Let's",
+                        "start_timestamp": {"relative": 1.0},
+                        "end_timestamp": {"relative": 1.4},
+                    },
                 ],
             },
             is_final=False,
@@ -270,9 +302,21 @@ def test_ingestion_partial_to_final_out_of_order_and_api() -> None:
                 "provider_seq": 102,
                 "participant": {"id": "p2", "name": "Rohan Verma"},
                 "words": [
-                    {"text": "Latency", "start_timestamp": {"relative": 2.0}, "end_timestamp": {"relative": 2.5}},
-                    {"text": "is", "start_timestamp": {"relative": 2.5}, "end_timestamp": {"relative": 2.7}},
-                    {"text": "90ms.", "start_timestamp": {"relative": 2.7}, "end_timestamp": {"relative": 3.4}},
+                    {
+                        "text": "Latency",
+                        "start_timestamp": {"relative": 2.0},
+                        "end_timestamp": {"relative": 2.5},
+                    },
+                    {
+                        "text": "is",
+                        "start_timestamp": {"relative": 2.5},
+                        "end_timestamp": {"relative": 2.7},
+                    },
+                    {
+                        "text": "90ms.",
+                        "start_timestamp": {"relative": 2.7},
+                        "end_timestamp": {"relative": 3.4},
+                    },
                 ],
             },
             is_final=True,
@@ -298,7 +342,9 @@ def test_ingestion_partial_to_final_out_of_order_and_api() -> None:
         assert len(groups) == 1
 
         # Verify API endpoints
-        tr_resp = client.get(f"/api/meetings/{meeting.id}/transcript?mode=segments&include_overlap=true")
+        tr_resp = client.get(
+            f"/api/meetings/{meeting.id}/transcript?mode=segments&include_overlap=true"
+        )
         assert tr_resp.status_code == 200
         tr_data = tr_resp.json()
         assert tr_data["total"] == 2

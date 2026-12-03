@@ -94,9 +94,7 @@ def test_speaker_turn_chunking_overlap_and_context() -> None:
         ),
     ]
 
-    pairs = build_speaker_turn_chunks(
-        meeting, turns, target_min_tokens=150, target_max_tokens=220
-    )
+    pairs = build_speaker_turn_chunks(meeting, turns, target_min_tokens=150, target_max_tokens=220)
     assert len(pairs) >= 2
     assert pairs[0][1].startswith("Meeting: Pricing & Architecture Sync | Date: 2026-11-30")
     # Overlap group turns stay together in chunk 2
@@ -143,7 +141,9 @@ async def test_rag_qa_pairs_and_chat_search_apis() -> None:
         )
         from app.core.security import create_access_token
 
-        client.headers.update({"Authorization": f"Bearer {create_access_token(user.id, user.email)}"})
+        client.headers.update(
+            {"Authorization": f"Bearer {create_access_token(user.id, user.email)}"}
+        )
         m1 = create_meeting(
             db,
             MeetingCreate(
@@ -176,9 +176,27 @@ async def test_rag_qa_pairs_and_chat_search_apis() -> None:
         )
 
         m1_lines = [
-            (p_priya, "Priya Nair", 10000, 15000, "We decided on $29 per seat for the starter tier pricing."),
-            (p_priya, "Priya Nair", 20000, 25000, "Enterprise customers get a 20% annual billing discount."),
-            (p_priya, "Priya Nair", 30000, 34000, "I will also finalize the demo deck by Thursday."),
+            (
+                p_priya,
+                "Priya Nair",
+                10000,
+                15000,
+                "We decided on $29 per seat for the starter tier pricing.",
+            ),
+            (
+                p_priya,
+                "Priya Nair",
+                20000,
+                25000,
+                "Enterprise customers get a 20% annual billing discount.",
+            ),
+            (
+                p_priya,
+                "Priya Nair",
+                30000,
+                34000,
+                "I will also finalize the demo deck by Thursday.",
+            ),
         ]
         for p, name, s_ms, e_ms, txt in m1_lines:
             create_transcript_segment(
@@ -197,11 +215,35 @@ async def test_rag_qa_pairs_and_chat_search_apis() -> None:
 
         m2_lines = [
             (p_anchal, "Anchal Keshri", 5000, 9000, "Our retrieval latency target is under 200ms."),
-            (p_rohan, "Rohan Verma", 10000, 14000, "I am using pgvector with an HNSW index for hybrid search."),
+            (
+                p_rohan,
+                "Rohan Verma",
+                10000,
+                14000,
+                "I am using pgvector with an HNSW index for hybrid search.",
+            ),
             (p_rohan, "Rohan Verma", 15000, 19000, "Deepgram is our default STT provider."),
-            (p_anchal, "Anchal Keshri", 20000, 24000, "We chose Resend for personalised follow-up emails."),
-            (p_rohan, "Rohan Verma", 25000, 29000, "Recall webhooks are verified via Svix HMAC signatures."),
-            (p_anchal, "Anchal Keshri", 30000, 35000, "Short backchannel acknowledgements should never split the main speaker sentence."),
+            (
+                p_anchal,
+                "Anchal Keshri",
+                20000,
+                24000,
+                "We chose Resend for personalised follow-up emails.",
+            ),
+            (
+                p_rohan,
+                "Rohan Verma",
+                25000,
+                29000,
+                "Recall webhooks are verified via Svix HMAC signatures.",
+            ),
+            (
+                p_anchal,
+                "Anchal Keshri",
+                30000,
+                35000,
+                "Short backchannel acknowledgements should never split the main speaker sentence.",
+            ),
         ]
         for p, name, s_ms, e_ms, txt in m2_lines:
             create_transcript_segment(
@@ -219,9 +261,15 @@ async def test_rag_qa_pairs_and_chat_search_apis() -> None:
             )
 
         # Idempotent indexing
-        c1 = await index_meeting(db, m1, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=40)
-        c1_again = await index_meeting(db, m1, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=40)
-        c2 = await index_meeting(db, m2, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=40)
+        c1 = await index_meeting(
+            db, m1, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=40
+        )
+        c1_again = await index_meeting(
+            db, m1, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=40
+        )
+        c2 = await index_meeting(
+            db, m2, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=40
+        )
         assert c1 == c1_again >= 1
         assert c2 >= 1
 

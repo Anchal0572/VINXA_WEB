@@ -15,7 +15,10 @@ import { api, type CommitmentRead } from "@/lib/api/client";
 
 type CommitmentTab = "open" | "overdue" | "done";
 
-const STATUS_BADGE: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
+const STATUS_BADGE: Record<
+  string,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
   open: "secondary",
   overdue: "destructive",
   done: "default",
@@ -65,7 +68,8 @@ export default function CommitmentsPage() {
             Commitment Tracker
           </h1>
           <p className="text-sm text-muted-foreground">
-            Track promises made across all meetings and automatically verify follow-ups.
+            Track promises made across all meetings and automatically verify
+            follow-ups.
           </p>
         </div>
 
@@ -124,9 +128,7 @@ export default function CommitmentsPage() {
                             {formatMs(c.promised_at_ms)}
                             <ExternalLink className="h-3 w-3" />
                           </Link>
-                          {c.due_date && (
-                            <span>Due: {c.due_date}</span>
-                          )}
+                          {c.due_date && <span>Due: {c.due_date}</span>}
                           {c.resolved_in_meeting_id && (
                             <span>
                               Resolved in:{" "}
@@ -134,7 +136,8 @@ export default function CommitmentsPage() {
                                 href={`/meetings/${c.resolved_in_meeting_id}`}
                                 className="underline"
                               >
-                                {c.resolved_meeting_title || "Follow-up meeting"}
+                                {c.resolved_meeting_title ||
+                                  "Follow-up meeting"}
                               </Link>
                             </span>
                           )}

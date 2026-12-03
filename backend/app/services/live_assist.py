@@ -3,7 +3,6 @@ from __future__ import annotations
 import time
 import uuid
 from datetime import UTC, datetime
-from typing import Any
 
 import redis.asyncio as aioredis
 from pydantic import BaseModel
@@ -171,8 +170,7 @@ async def generate_live_catchup(
         db.scalars(select(Participant).where(Participant.meeting_id == meeting.id)).all()
     )
     user_is_participant = any(
-        p.display_name.strip().lower() == requesting_user.name.strip().lower()
-        for p in participants
+        p.display_name.strip().lower() == requesting_user.name.strip().lower() for p in participants
     )
 
     if cached is not None and cached.last_covered_ms > 0:

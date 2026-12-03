@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.clients.llm import MockLLMClient
 from app.models.enums import ChatScope, MeetingPlatform, MeetingStatus, SpeakerSource
-from app.models.intelligence import Chunk, MeetingSummaryEmbedding, Summary
+from app.models.intelligence import Chunk, Summary
 from app.models.meeting import Meeting
 from app.schemas.meeting import MeetingCreate, ParticipantCreate, TranscriptSegmentCreate
 from app.schemas.user import UserCreate
@@ -44,7 +44,12 @@ def _seed_eval_corpus(db: Session) -> tuple[Any, list[Meeting]]:
 
     corpus: dict[str, list[tuple[str, int, int, str]]] = {
         "Pricing & GTM Review": [
-            ("Priya Nair", 10000, 15000, "We decided on $29 per seat for the starter tier pricing."),
+            (
+                "Priya Nair",
+                10000,
+                15000,
+                "We decided on $29 per seat for the starter tier pricing.",
+            ),
             ("Priya Nair", 20000, 25000, "Enterprise customers get a 20% annual billing discount."),
             ("Priya Nair", 30000, 34000, "I will also finalize the demo deck by Thursday."),
             ("Kabir Mehta", 36000, 42000, "We should offer a 14-day free trial for all new teams."),
@@ -55,25 +60,85 @@ def _seed_eval_corpus(db: Session) -> tuple[Any, list[Meeting]]:
         ],
         "Engineering Diarization Sync": [
             ("Anchal Keshri", 5000, 9000, "Our retrieval latency target is under 200ms."),
-            ("Rohan Verma", 10000, 14000, "I am using pgvector with an HNSW index for hybrid search."),
+            (
+                "Rohan Verma",
+                10000,
+                14000,
+                "I am using pgvector with an HNSW index for hybrid search.",
+            ),
             ("Rohan Verma", 15000, 19000, "Deepgram is our default STT provider."),
             ("Anchal Keshri", 20000, 24000, "We chose Resend for personalised follow-up emails."),
             ("Rohan Verma", 25000, 29000, "Recall webhooks are verified via Svix HMAC signatures."),
-            ("Anchal Keshri", 30000, 35000, "Short backchannel acknowledgements should never split the main speaker sentence."),
-            ("Anchal Keshri", 36000, 41000, "We configured the overlap threshold at 300 milliseconds."),
-            ("Rohan Verma", 42000, 47000, "Turns merging combines segments with a gap under 1500 ms."),
-            ("Rohan Verma", 48000, 53000, "AssemblyAI is wired behind our interface as the fallback STT provider."),
-            ("Anchal Keshri", 54000, 59000, "We merge vector and keyword ranks using Reciprocal Rank Fusion."),
+            (
+                "Anchal Keshri",
+                30000,
+                35000,
+                "Short backchannel acknowledgements should never split the main speaker sentence.",
+            ),
+            (
+                "Anchal Keshri",
+                36000,
+                41000,
+                "We configured the overlap threshold at 300 milliseconds.",
+            ),
+            (
+                "Rohan Verma",
+                42000,
+                47000,
+                "Turns merging combines segments with a gap under 1500 ms.",
+            ),
+            (
+                "Rohan Verma",
+                48000,
+                53000,
+                "AssemblyAI is wired behind our interface as the fallback STT provider.",
+            ),
+            (
+                "Anchal Keshri",
+                54000,
+                59000,
+                "We merge vector and keyword ranks using Reciprocal Rank Fusion.",
+            ),
             ("Rohan Verma", 60000, 65000, "Each speaker-turn chunk targets 200 to 400 tokens."),
-            ("Anchal Keshri", 66000, 71000, "Our multilingual module detects Hinglish code-mixed transcripts."),
+            (
+                "Anchal Keshri",
+                66000,
+                71000,
+                "Our multilingual module detects Hinglish code-mixed transcripts.",
+            ),
         ],
         "Security & Privacy Audit": [
-            ("Meera Iyer", 5000, 10000, "The bot announces Vinxa is recording this meeting for notes on join."),
-            ("Aarav Shah", 11000, 16000, "User passwords use PBKDF2 hashing and JWT httpOnly cookies."),
+            (
+                "Meera Iyer",
+                5000,
+                10000,
+                "The bot announces Vinxa is recording this meeting for notes on join.",
+            ),
+            (
+                "Aarav Shah",
+                11000,
+                16000,
+                "User passwords use PBKDF2 hashing and JWT httpOnly cookies.",
+            ),
             ("Meera Iyer", 17000, 22000, "Share links support optional password protection."),
-            ("Aarav Shah", 23000, 28000, "The delete meeting button cascades and erases transcript and summary data."),
-            ("Aarav Shah", 29000, 34000, "We dedupe incoming events in webhook_events for idempotency."),
-            ("Meera Iyer", 35000, 40000, "Mock emails write HTML files to /tmp/emails in development."),
+            (
+                "Aarav Shah",
+                23000,
+                28000,
+                "The delete meeting button cascades and erases transcript and summary data.",
+            ),
+            (
+                "Aarav Shah",
+                29000,
+                34000,
+                "We dedupe incoming events in webhook_events for idempotency.",
+            ),
+            (
+                "Meera Iyer",
+                35000,
+                40000,
+                "Mock emails write HTML files to /tmp/emails in development.",
+            ),
             ("Meera Iyer", 41000, 46000, "Smart reminders fire 1 day before and on the due date."),
         ],
     }
@@ -126,7 +191,9 @@ async def run_retrieval_eval(db: Session) -> dict[str, Any]:
 
     try:
         for m in meetings:
-            await index_meeting(db, m, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=45)
+            await index_meeting(
+                db, m, llm_client=mock_llm, target_min_tokens=15, target_max_tokens=45
+            )
 
         answerable = [q for q in qa_pairs if not q["expect_not_found"]]
         unanswerable = [q for q in qa_pairs if q["expect_not_found"]]
@@ -217,9 +284,7 @@ async def run_retrieval_eval(db: Session) -> dict[str, Any]:
             ans = await generate_rag_answer(q["question"], res, llm_client=mock_llm)
             if any(c.speaker == q["expected_speaker"] for c in ans.citations):
                 cit_correct += 1
-            if ans.citations and any(
-                kw in ans.answer.lower() for kw in q["expected_keywords"]
-            ):
+            if ans.citations and any(kw in ans.answer.lower() for kw in q["expected_keywords"]):
                 faithful_count += 1
 
         not_found_correct = 0

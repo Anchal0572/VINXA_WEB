@@ -23,13 +23,9 @@ def test_diarization_eval_hybrid_beats_baselines() -> None:
     by_name = {r["strategy"]: r for r in results}
 
     assert by_name["vinxa_hybrid"]["word_accuracy"] == 1.0
+    assert by_name["vinxa_hybrid"]["word_accuracy"] > by_name["mixed_stream_only"]["word_accuracy"]
     assert (
-        by_name["vinxa_hybrid"]["word_accuracy"]
-        > by_name["mixed_stream_only"]["word_accuracy"]
-    )
-    assert (
-        by_name["vinxa_hybrid"]["word_accuracy"]
-        >= by_name["active_speaker_only"]["word_accuracy"]
+        by_name["vinxa_hybrid"]["word_accuracy"] >= by_name["active_speaker_only"]["word_accuracy"]
     )
 
 

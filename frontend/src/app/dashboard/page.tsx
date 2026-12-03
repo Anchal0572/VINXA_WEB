@@ -27,7 +27,9 @@ export default function DashboardPage() {
   const [meetingUrl, setMeetingUrl] = useState("");
   const [title, setTitle] = useState("");
   const [joinAt, setJoinAt] = useState("");
-  const [language, setLanguage] = useState<"auto" | "en" | "hi" | "hinglish">("auto");
+  const [language, setLanguage] = useState<"auto" | "en" | "hi" | "hinglish">(
+    "auto"
+  );
   const [piiRedaction, setPiiRedaction] = useState(false);
 
   const detectedPlatform = detectPlatformFromUrl(meetingUrl);
@@ -185,7 +187,9 @@ export default function DashboardPage() {
                 Send Vinxa bot to a meeting
               </CardTitle>
               <div className="flex items-center gap-2">
-                {detectedPlatform && <PlatformPill platform={detectedPlatform} />}
+                {detectedPlatform && (
+                  <PlatformPill platform={detectedPlatform} />
+                )}
                 <Button
                   type="button"
                   variant="outline"
@@ -193,7 +197,9 @@ export default function DashboardPage() {
                   onClick={() => replayMutation.mutate()}
                   disabled={replayMutation.isPending}
                 >
-                  {replayMutation.isPending ? "Starting replay..." : "Replay demo meeting"}
+                  {replayMutation.isPending
+                    ? "Starting replay..."
+                    : "Replay demo meeting"}
                 </Button>
               </div>
             </div>

@@ -5,13 +5,15 @@ Revises: 0003_phase9_differentiators
 Create Date: 2026-12-01 19:52:00.000000
 
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
 
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql
+
+from alembic import op
 
 revision: str = "0004_phase11_hardening"
 down_revision: str | None = "0003_phase9_differentiators"
@@ -61,7 +63,9 @@ def upgrade() -> None:
     op.create_index("ix_action_items_meeting_status", "action_items", ["meeting_id", "status"])
     op.create_index("ix_action_items_status_due", "action_items", ["status", "due_date"])
     op.create_index("ix_chat_sessions_user_updated", "chat_sessions", ["user_id", "updated_at"])
-    op.create_index("ix_chat_messages_session_created", "chat_messages", ["session_id", "created_at"])
+    op.create_index(
+        "ix_chat_messages_session_created", "chat_messages", ["session_id", "created_at"]
+    )
     op.create_index("ix_email_logs_meeting_created", "email_logs", ["meeting_id", "created_at"])
 
 

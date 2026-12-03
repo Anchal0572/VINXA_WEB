@@ -103,9 +103,7 @@ async def push_post_meeting_digest(
         return 0
 
     summary = db.scalar(select(Summary).where(Summary.meeting_id == meeting.id))
-    items = list(
-        db.scalars(select(ActionItem).where(ActionItem.meeting_id == meeting.id)).all()
-    )
+    items = list(db.scalars(select(ActionItem).where(ActionItem.meeting_id == meeting.id)).all())
     tldr = summary.tldr if summary else "Meeting processed."
     lines = [f"*{meeting.title}*\nTL;DR: {tldr}"]
     if items:

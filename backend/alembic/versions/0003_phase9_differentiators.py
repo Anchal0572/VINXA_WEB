@@ -5,13 +5,15 @@ Revises: 0002_phase4_transcript_fields
 Create Date: 2026-11-30 19:38:00.000000
 
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
 
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql
+
+from alembic import op
 
 revision: str = "0003_phase9_differentiators"
 down_revision: str | None = "0002_phase4_transcript_fields"
@@ -53,7 +55,9 @@ def upgrade() -> None:
         ),
     )
     op.create_index("ix_user_integrations_user_id", "user_integrations", ["user_id"])
-    op.create_index("ix_user_integrations_link_code", "user_integrations", ["link_code"], unique=True)
+    op.create_index(
+        "ix_user_integrations_link_code", "user_integrations", ["link_code"], unique=True
+    )
     op.create_index(
         "ix_user_integrations_external_chat_id", "user_integrations", ["external_chat_id"]
     )

@@ -117,7 +117,9 @@ def download_meeting_pdf_endpoint(
 ) -> object:
     """Download a meeting's summary, action items, and full transcript as a PDF."""
     import re
+
     from fastapi.responses import Response
+
     from app.services.pdf_export import build_meeting_pdf_bytes
 
     meeting = get_meeting_for_user(db, meeting_id, current_user.id)

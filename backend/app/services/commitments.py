@@ -3,7 +3,6 @@ from __future__ import annotations
 import re
 import uuid
 from datetime import UTC, date, datetime, timedelta
-from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -193,9 +192,7 @@ async def extract_commitments_for_meeting(
         system_prompt=_EXTRACTION_SYSTEM_PROMPT,
     )
 
-    existing = list(
-        db.scalars(select(Commitment).where(Commitment.meeting_id == meeting.id)).all()
-    )
+    existing = list(db.scalars(select(Commitment).where(Commitment.meeting_id == meeting.id)).all())
     existing_keys = {
         (c.owner_name.strip().lower(), c.source_segment_id, c.text.strip().lower())
         for c in existing
@@ -247,7 +244,9 @@ async def extract_commitments_for_meeting(
     for c in created_or_kept:
         db.refresh(c)
 
-    logger.info("Extracted commitments for meeting_id=%s count=%d", meeting.id, len(created_or_kept))
+    logger.info(
+        "Extracted commitments for meeting_id=%s count=%d", meeting.id, len(created_or_kept)
+    )
     return created_or_kept
 
 
@@ -348,7 +347,11 @@ async def evaluate_commitments_followup(
         if verdict.outcome == "done":
             comm.status = CommitmentStatus.DONE
             comm.resolved_in_meeting_id = meeting.id
-            ts = verdict.timestamp_ms if verdict.timestamp_ms is not None else speaker_segs[0].start_ms
+            ts = (
+                verdict.timestamp_ms
+                if verdict.timestamp_ms is not None
+                else speaker_segs[0].start_ms
+            )
             comm.resolved_segment_id = _nearest_segment_id(speaker_segs or segments, ts)
             updated.append(comm)
 
@@ -481,8 +484,7 @@ def is_commitment_chat_question(question: str) -> bool:
     """Return True if the user question asks about promises or commitments."""
     lowered = question.lower()
     return any(
-        kw in lowered
-        for kw in ("promise", "promised", "commitment", "commitments", "overdue")
+        kw in lowered for kw in ("promise", "promised", "commitment", "commitments", "overdue")
     )
 
 
@@ -505,22 +507,43 @@ def answer_commitment_chat_question(
     elif "done" in lowered or "completed" in lowered or "fulfilled" in lowered:
         stmt = stmt.where(Commitment.status == CommitmentStatus.DONE)
     elif "open" in lowered or "pending" in lowered:
-        stmt = stmt.where(
-            Commitment.status.in_([CommitmentStatus.OPEN, CommitmentStatus.OVERDUE])
-        )
+        stmt = stmt.where(Commitment.status.in_([CommitmentStatus.OPEN, CommitmentStatus.OVERDUE]))
 
     all_rows = list(db.execute(stmt).all())
 
     # Optional person filter extracted from question tokens
-    words = [w for w in re.findall(r"[A-Za-z]{3,}", question) if w.lower() not in {
-        "what", "did", "who", "which", "when", "where", "promise", "promised",
-        "commitment", "commitments", "overdue", "open", "pending", "last", "week",
-        "today", "yesterday", "about", "from", "the", "are", "were", "have",
-    }]
+    words = [
+        w
+        for w in re.findall(r"[A-Za-z]{3,}", question)
+        if w.lower()
+        not in {
+            "what",
+            "did",
+            "who",
+            "which",
+            "when",
+            "where",
+            "promise",
+            "promised",
+            "commitment",
+            "commitments",
+            "overdue",
+            "open",
+            "pending",
+            "last",
+            "week",
+            "today",
+            "yesterday",
+            "about",
+            "from",
+            "the",
+            "are",
+            "were",
+            "have",
+        }
+    ]
     person_filtered = [
-        (c, m)
-        for c, m in all_rows
-        if any(w.lower() in c.owner_name.lower() for w in words)
+        (c, m) for c, m in all_rows if any(w.lower() in c.owner_name.lower() for w in words)
     ]
     matches = person_filtered if person_filtered else all_rows
 
@@ -536,9 +559,7 @@ def answer_commitment_chat_question(
     for comm, src_meeting in matches[:10]:
         label = format_citation_label(src_meeting.title, comm.owner_name, comm.promised_at_ms)
         due_str = f" (due {comm.due_date.isoformat()})" if comm.due_date else ""
-        lines.append(
-            f"- **{comm.owner_name}** [{comm.status.value}]{due_str}: {comm.text} {label}"
-        )
+        lines.append(f"- **{comm.owner_name}** [{comm.status.value}]{due_str}: {comm.text} {label}")
         citations.append(
             CitationItem(
                 meeting_id=src_meeting.id,

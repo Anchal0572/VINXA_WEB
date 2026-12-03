@@ -87,11 +87,7 @@ def format_citation_label(meeting_title: str, speaker: str, start_ms: int) -> st
 
 def _extract_matching_lines(chunk: RetrievedChunk, query: str) -> list[tuple[str, str]]:
     """Return (speaker, text) pairs from chunk lines ordered by relevance to query."""
-    q_terms = {
-        t
-        for t in re.findall(r"[a-z0-9]{3,}", query.lower())
-        if t not in _STOPWORDS
-    }
+    q_terms = {t for t in re.findall(r"[a-z0-9]{3,}", query.lower()) if t not in _STOPWORDS}
     scored_lines: list[tuple[int, str, str]] = []
     line_re = re.compile(r"^\[(?:\d{2}:\d{2})\]\s*([^:]+):\s*(.+)$")
 
@@ -183,11 +179,7 @@ async def generate_rag_answer(
         f"5. {lang_rule}\n"
         "5. If a chunk notes lower speaker confidence or overlapping speech, mention that uncertainty."
     )
-    prompt = (
-        "Context:\n"
-        + "\n\n".join(context_blocks)
-        + f"\n\nQuestion: {question}\nAnswer:"
-    )
+    prompt = "Context:\n" + "\n\n".join(context_blocks) + f"\n\nQuestion: {question}\nAnswer:"
 
     try:
         answer_text = (await client.generate_text(prompt, system_prompt=system_prompt)).strip()
@@ -209,20 +201,18 @@ def _synthesize_mock_grounded_answer(
     retrieval: RetrievalResult,
 ) -> GeneratedAnswer:
     """Deterministic grounded answer synthesis for MOCK_MODE & offline testing."""
-    q_terms = {
-        t
-        for t in re.findall(r"[a-z0-9]{3,}", question.lower())
-        if t not in _STOPWORDS
-    }
+    q_terms = {t for t in re.findall(r"[a-z0-9]{3,}", question.lower()) if t not in _STOPWORDS}
 
     best_matches: list[tuple[int, RetrievedChunk, str, str]] = []
     for rc in retrieval.chunks:
         for spk, txt in _extract_matching_lines(rc, question):
             line_terms = set(re.findall(r"[a-z0-9]{3,}", f"{spk} {txt}".lower()))
             overlap = len(q_terms & line_terms)
-            if retrieval.understanding.speaker_name:
-                if retrieval.understanding.speaker_name.lower() in spk.lower():
-                    overlap += 1
+            if (
+                retrieval.understanding.speaker_name
+                and retrieval.understanding.speaker_name.lower() in spk.lower()
+            ):
+                overlap += 1
             if overlap > 0:
                 best_matches.append((overlap, rc, spk, txt))
 

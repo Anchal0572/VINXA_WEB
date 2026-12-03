@@ -113,9 +113,5 @@ def should_redact_pii(db: Session, meeting: Meeting) -> tuple[bool, bool]:
         if meeting.pii_redaction_enabled is not None
         else global_enabled
     )
-    keep = (
-        meeting.pii_keep_original
-        if meeting.pii_keep_original is not None
-        else global_keep
-    )
+    keep = meeting.pii_keep_original if meeting.pii_keep_original is not None else global_keep
     return enabled, keep

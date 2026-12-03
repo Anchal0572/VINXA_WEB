@@ -55,8 +55,7 @@ def test_multilingual_hinglish_detection() -> None:
     """Verify English, Hindi, and Hinglish code-mixed language detection."""
     assert detect_text_language("We should ship the vector index today.") == "en"
     assert (
-        detect_text_language("Bhai aaj deployment karna hai aur latency check kar lo.")
-        == "hi-en"
+        detect_text_language("Bhai aaj deployment karna hai aur latency check kar lo.") == "hi-en"
     )
     assert "Hinglish" in build_language_instruction("hi-en")
 
@@ -79,7 +78,9 @@ async def test_phase9_all_differentiators_e2e(tmp_path: object) -> None:
         )
         from app.core.security import create_access_token
 
-        client.headers.update({"Authorization": f"Bearer {create_access_token(user.id, user.email)}"})
+        client.headers.update(
+            {"Authorization": f"Bearer {create_access_token(user.id, user.email)}"}
+        )
         m1 = create_meeting(
             db,
             MeetingCreate(
@@ -103,15 +104,11 @@ async def test_phase9_all_differentiators_e2e(tmp_path: object) -> None:
 
         p1 = create_participant(
             db,
-            ParticipantCreate(
-                meeting_id=m1.id, display_name="Priya Nair", email="priya@vinxa.ai"
-            ),
+            ParticipantCreate(meeting_id=m1.id, display_name="Priya Nair", email="priya@vinxa.ai"),
         )
         create_participant(
             db,
-            ParticipantCreate(
-                meeting_id=m2.id, display_name="Priya Nair", email="priya@vinxa.ai"
-            ),
+            ParticipantCreate(meeting_id=m2.id, display_name="Priya Nair", email="priya@vinxa.ai"),
         )
 
         create_transcript_segment(
@@ -141,7 +138,9 @@ async def test_phase9_all_differentiators_e2e(tmp_path: object) -> None:
             Summary(
                 meeting_id=m1.id,
                 tldr="Initial pricing set at $25/seat.",
-                decisions=[{"text": "Pricing $25/seat", "decided_by": "Priya Nair", "timestamp_ms": 5000}],
+                decisions=[
+                    {"text": "Pricing $25/seat", "decided_by": "Priya Nair", "timestamp_ms": 5000}
+                ],
                 detailed={"open_questions": ["Confirm enterprise tier?"]},
             )
         )

@@ -129,7 +129,11 @@ def process_recall_event_payload(db: Session, event_id: str, payload: dict[str, 
             if meeting.started_at is not None and meeting.duration_sec is None:
                 delta = int((updated_at - meeting.started_at).total_seconds())
                 update_fields["duration_sec"] = max(delta, 0)
-        if code == "fatal" or code in _BOT_REJECTION_SUBCODES or str(sub_code) in _BOT_REJECTION_SUBCODES:
+        if (
+            code == "fatal"
+            or code in _BOT_REJECTION_SUBCODES
+            or str(sub_code) in _BOT_REJECTION_SUBCODES
+        ):
             reason = str(sub_code or code)
             raw = dict(meeting.raw_provider_payload or {})
             raw["fatal_sub_code"] = sub_code

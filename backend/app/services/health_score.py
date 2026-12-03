@@ -47,11 +47,7 @@ def compute_detailed_health_score(db: Session, meeting: Meeting) -> dict[str, An
         )
     )
     ov_count = len(
-        list(
-            db.scalars(
-                select(OverlapGroup.id).where(OverlapGroup.meeting_id == meeting.id)
-            ).all()
-        )
+        list(db.scalars(select(OverlapGroup.id).where(OverlapGroup.meeting_id == meeting.id)).all())
     )
     ov_ratio = ov_count / max(1, seg_count)
     overlap_score = round(max(0.0, 15.0 * (1.0 - min(1.0, ov_ratio * 2.5))), 1)
@@ -80,9 +76,7 @@ def compute_detailed_health_score(db: Session, meeting: Meeting) -> dict[str, An
         )
         actions_score = round(20.0 * quality_ratio, 1)
         if with_due < len(action_items):
-            tips.append(
-                f"{len(action_items) - with_due} action item(s) are missing a due date."
-            )
+            tips.append(f"{len(action_items) - with_due} action item(s) are missing a due date.")
 
     # 5. Unanswered questions (0-15 pts)
     detailed = (summary.detailed or {}) if summary and isinstance(summary.detailed, dict) else {}

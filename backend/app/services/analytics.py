@@ -43,11 +43,7 @@ def compute_meeting_health_score(db: Session, meeting: Meeting) -> dict[str, Any
         )
     )
     ov_count = len(
-        list(
-            db.scalars(
-                select(OverlapGroup.id).where(OverlapGroup.meeting_id == meeting.id)
-            ).all()
-        )
+        list(db.scalars(select(OverlapGroup.id).where(OverlapGroup.meeting_id == meeting.id)).all())
     )
     ov_ratio = ov_count / max(1, seg_count)
     overlap_score = max(0.0, 15.0 * (1.0 - min(1.0, ov_ratio * 2.0)))
@@ -90,9 +86,7 @@ def compute_cross_meeting_analytics(
             meetings_count[name] += 1
 
         # Count who gets interrupted most from overlap_groups
-        groups = list(
-            db.scalars(select(OverlapGroup).where(OverlapGroup.meeting_id == m.id)).all()
-        )
+        groups = list(db.scalars(select(OverlapGroup).where(OverlapGroup.meeting_id == m.id)).all())
         for g in groups:
             if g.overlap_type != "interruption":
                 continue

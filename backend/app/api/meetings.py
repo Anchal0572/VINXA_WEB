@@ -335,7 +335,7 @@ async def stream_live_transcript_endpoint(
             with SessionLocal() as db:
                 current_meeting = get_meeting_for_user(db, meeting_id, owner_id)
                 if current_meeting is None:
-                    yield "event: error\ndata: {\"detail\": \"Meeting not found\"}\n\n"
+                    yield 'event: error\ndata: {"detail": "Meeting not found"}\n\n'
                     return
 
                 segments = list(

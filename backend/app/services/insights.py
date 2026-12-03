@@ -46,10 +46,7 @@ def format_transcript_for_llm(segments: list[TranscriptSegment]) -> str:
             for s in segments
         ]
     )
-    lines = [
-        f"[{t.start_ms}ms - {t.end_ms}ms] {t.speaker_name}: {t.text}"
-        for t in turns
-    ]
+    lines = [f"[{t.start_ms}ms - {t.end_ms}ms] {t.speaker_name}: {t.text}" for t in turns]
     return "\n".join(lines)
 
 
@@ -165,7 +162,9 @@ async def generate_meeting_insights(
                 "all speaker names, millisecond timestamps, decisions, and action items:\n\n"
                 f"{section}"
             )
-            sec_summary = await client.generate_text(sec_prompt, system_prompt=effective_system_prompt)
+            sec_summary = await client.generate_text(
+                sec_prompt, system_prompt=effective_system_prompt
+            )
             section_summaries.append(f"--- Section {idx} ---\n{sec_summary}")
         reduce_input = "\n\n".join(section_summaries)
         final_prompt = (
@@ -242,9 +241,7 @@ async def generate_meeting_insights(
         action_item = ActionItem(
             meeting_id=meeting.id,
             owner_participant_id=matched_participant.id if matched_participant else None,
-            owner_name=matched_participant.display_name
-            if matched_participant
-            else item.owner_name,
+            owner_name=matched_participant.display_name if matched_participant else item.owner_name,
             description=item.description,
             due_date=item.due_date,
             priority=item.priority,

@@ -97,7 +97,9 @@ def extract_speaker_hint(question: str, known_speakers: list[str] | None = None)
         lowered = question.lower()
         for name in known_speakers:
             first = name.strip().split()[0].lower()
-            if name.lower() in lowered or (len(first) >= 3 and re.search(rf"\b{re.escape(first)}\b", lowered)):
+            if name.lower() in lowered or (
+                len(first) >= 3 and re.search(rf"\b{re.escape(first)}\b", lowered)
+            ):
                 return name
     m = re.search(r"\b(?:what did|did|when did|how did)\s+([A-Z][a-z]{2,20})\b", question)
     if m:
@@ -211,12 +213,9 @@ async def retrieve_context(
         else:
             shortlisted_ids = list(meeting_ids)
     else:
-        stmt = (
-            select(Meeting.id)
-            .outerjoin(
-                MeetingSummaryEmbedding,
-                MeetingSummaryEmbedding.meeting_id == Meeting.id,
-            )
+        stmt = select(Meeting.id).outerjoin(
+            MeetingSummaryEmbedding,
+            MeetingSummaryEmbedding.meeting_id == Meeting.id,
         )
         if owner_id is not None:
             stmt = stmt.where(Meeting.owner_id == owner_id)
@@ -389,9 +388,7 @@ async def retrieve_context(
     if understanding.intent in {"action-items", "summary", "speaker-specific", "factual"}:
         ai_stmt = select(ActionItem).where(ActionItem.meeting_id.in_(shortlisted_ids))
         if understanding.speaker_name:
-            ai_stmt = ai_stmt.where(
-                ActionItem.owner_name.ilike(f"%{understanding.speaker_name}%")
-            )
+            ai_stmt = ai_stmt.where(ActionItem.owner_name.ilike(f"%{understanding.speaker_name}%"))
         action_items = list(db.scalars(ai_stmt.limit(10)).all())
         summaries = list(
             db.scalars(select(Summary).where(Summary.meeting_id.in_(shortlisted_ids))).all()

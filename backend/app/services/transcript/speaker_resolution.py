@@ -106,7 +106,9 @@ def normalize_participants(
 
         # Merge rejoining participant if same (name, email) or same email
         identity_key = (norm_name.lower(), norm_email)
-        if identity_key in canonical_by_identity and (norm_email or not _is_generic_or_anonymous(norm_name)):
+        if identity_key in canonical_by_identity and (
+            norm_email or not _is_generic_or_anonymous(norm_name)
+        ):
             canonical = canonical_by_identity[identity_key]
             if p.platform_participant_id:
                 by_platform_id[p.platform_participant_id] = canonical

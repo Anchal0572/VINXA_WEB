@@ -43,9 +43,7 @@ async def recall_webhook_endpoint(
     raw_body = await request.body()
     headers = dict(request.headers)
 
-    secret = settings.RECALL_WEBHOOK_SECRET or (
-        _MOCK_FALLBACK_SECRET if settings.MOCK_MODE else ""
-    )
+    secret = settings.RECALL_WEBHOOK_SECRET or (_MOCK_FALLBACK_SECRET if settings.MOCK_MODE else "")
     if not verify_recall_webhook_signature(raw_body, headers, secret):
         WEBHOOK_EVENTS_TOTAL.labels(
             provider="recall", event_type="unknown", status="unauthorized"
@@ -65,9 +63,7 @@ async def recall_webhook_endpoint(
 
     lowered = {k.lower(): v for k, v in headers.items()}
     event_id = (
-        lowered.get("webhook-id")
-        or lowered.get("svix-id")
-        or hashlib.sha256(raw_body).hexdigest()
+        lowered.get("webhook-id") or lowered.get("svix-id") or hashlib.sha256(raw_body).hexdigest()
     )
     event_type = str(payload.get("event", "unknown"))
 
@@ -89,7 +85,5 @@ async def recall_webhook_endpoint(
     except Exception as exc:
         logger.warning("Failed to enqueue Recall event_id=%s to Redis: %s", event_id, exc)
 
-    WEBHOOK_EVENTS_TOTAL.labels(
-        provider="recall", event_type=event_type, status="accepted"
-    ).inc()
+    WEBHOOK_EVENTS_TOTAL.labels(provider="recall", event_type=event_type, status="accepted").inc()
     return WebhookAckResponse(status="accepted", event_id=event_id, duplicate=False)

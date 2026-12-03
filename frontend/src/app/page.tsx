@@ -28,8 +28,11 @@ export default function HomePage() {
       const created = await api.createMeeting({ meeting_url: trimmed });
       router.push(`/meetings/${created.id}`);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Could not send Vinxa bot.";
-      setError(`${msg} Try "Replay demo meeting" below for an offline walkthrough.`);
+      const msg =
+        err instanceof Error ? err.message : "Could not send Vinxa bot.";
+      setError(
+        `${msg} Try "Replay demo meeting" below for an offline walkthrough.`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -60,7 +63,8 @@ export default function HomePage() {
         </div>
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">VINXA</h1>
         <p className="text-base text-muted-foreground sm:text-lg">
-          Live meeting memory with speaker-attributed transcripts, commitments, and cited answers.
+          Live meeting memory with speaker-attributed transcripts, commitments,
+          and cited answers.
         </p>
 
         <form

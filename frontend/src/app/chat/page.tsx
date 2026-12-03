@@ -17,7 +17,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { API_BASE_URL, USE_MOCK, api, getCsrfTokenFromCookie } from "@/lib/api/client";
+import {
+  API_BASE_URL,
+  USE_MOCK,
+  api,
+  getCsrfTokenFromCookie,
+} from "@/lib/api/client";
 
 interface Citation {
   meeting_id: string;

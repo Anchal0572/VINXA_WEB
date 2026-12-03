@@ -62,9 +62,12 @@ export default function BenchmarkPage() {
     <AppShell>
       <div className="mx-auto max-w-6xl space-y-6">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Evaluation Benchmark</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            Evaluation Benchmark
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Measured diarization accuracy, overlap F1, retrieval ablations, and latency metrics.
+            Measured diarization accuracy, overlap F1, retrieval ablations, and
+            latency metrics.
           </p>
         </div>
 
@@ -77,7 +80,10 @@ export default function BenchmarkPage() {
           <Card>
             <CardContent className="py-10 text-center text-sm text-muted-foreground">
               Benchmark report not generated yet. Run{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5">python -m eval.run --all</code> in{" "}
+              <code className="rounded bg-muted px-1.5 py-0.5">
+                python -m eval.run --all
+              </code>{" "}
+              in{" "}
               <code className="rounded bg-muted px-1.5 py-0.5">/backend</code>.
             </CardContent>
           </Card>
@@ -87,7 +93,9 @@ export default function BenchmarkPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Card>
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-xs text-muted-foreground">Citation Accuracy</CardTitle>
+                  <CardTitle className="text-xs text-muted-foreground">
+                    Citation Accuracy
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">
@@ -108,7 +116,9 @@ export default function BenchmarkPage() {
                   <div className="text-2xl font-bold">
                     {(data.retrieval.answer_faithfulness * 100).toFixed(1)}%
                   </div>
-                  <p className="text-xs text-muted-foreground">Grounded in cited chunks</p>
+                  <p className="text-xs text-muted-foreground">
+                    Grounded in cited chunks
+                  </p>
                 </CardContent>
               </Card>
               <Card>
@@ -122,7 +132,8 @@ export default function BenchmarkPage() {
                     {(data.retrieval.not_found_correctness * 100).toFixed(1)}%
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    On {data.retrieval.unanswerable_count} unanswerable questions
+                    On {data.retrieval.unanswerable_count} unanswerable
+                    questions
                   </p>
                 </CardContent>
               </Card>
@@ -134,7 +145,8 @@ export default function BenchmarkPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold">
-                    {data.latency.retrieval_p50_ms} / {data.latency.retrieval_p95_ms} ms
+                    {data.latency.retrieval_p50_ms} /{" "}
+                    {data.latency.retrieval_p95_ms} ms
                   </div>
                   <p className="text-xs text-muted-foreground">
                     1h ingestion p50: {data.latency.ingest_1hr_p50_ms} ms ·{" "}
@@ -147,7 +159,9 @@ export default function BenchmarkPage() {
             {/* Diarization Comparison */}
             <Card>
               <CardHeader>
-                <CardTitle>Diarization &amp; Overlap Strategy Comparison</CardTitle>
+                <CardTitle>
+                  Diarization &amp; Overlap Strategy Comparison
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-5">
                 <div className="overflow-x-auto">
@@ -171,7 +185,9 @@ export default function BenchmarkPage() {
                           <td className="p-2.5 text-right">
                             {(row.word_accuracy * 100).toFixed(1)}%
                           </td>
-                          <td className="p-2.5 text-right">{(row.der_error * 100).toFixed(1)}%</td>
+                          <td className="p-2.5 text-right">
+                            {(row.der_error * 100).toFixed(1)}%
+                          </td>
                           <td className="p-2.5 text-right">
                             {(row.overlap_f1 * 100).toFixed(1)}%
                           </td>
@@ -186,12 +202,16 @@ export default function BenchmarkPage() {
                     <div key={row.strategy} className="space-y-1 text-xs">
                       <div className="flex justify-between">
                         <span className="font-medium">{row.strategy}</span>
-                        <span>Word Acc: {(row.word_accuracy * 100).toFixed(1)}%</span>
+                        <span>
+                          Word Acc: {(row.word_accuracy * 100).toFixed(1)}%
+                        </span>
                       </div>
                       <div className="h-3 w-full rounded bg-muted overflow-hidden">
                         <div
                           className="h-full rounded bg-blue-600"
-                          style={{ width: `${Math.round(row.word_accuracy * 100)}%` }}
+                          style={{
+                            width: `${Math.round(row.word_accuracy * 100)}%`,
+                          }}
                         />
                       </div>
                     </div>
@@ -219,8 +239,12 @@ export default function BenchmarkPage() {
                       {data.retrieval.ablations.map((row) => (
                         <tr key={row.mode}>
                           <td className="p-2.5 font-medium">{row.mode}</td>
-                          <td className="p-2.5 text-right">{(row.recall_at_5 * 100).toFixed(1)}%</td>
-                          <td className="p-2.5 text-right">{(row.mrr * 100).toFixed(1)}%</td>
+                          <td className="p-2.5 text-right">
+                            {(row.recall_at_5 * 100).toFixed(1)}%
+                          </td>
+                          <td className="p-2.5 text-right">
+                            {(row.mrr * 100).toFixed(1)}%
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -240,7 +264,9 @@ export default function BenchmarkPage() {
                       <div className="h-3 w-full rounded bg-muted overflow-hidden">
                         <div
                           className="h-full rounded bg-emerald-600"
-                          style={{ width: `${Math.round(row.recall_at_5 * 100)}%` }}
+                          style={{
+                            width: `${Math.round(row.recall_at_5 * 100)}%`,
+                          }}
                         />
                       </div>
                     </div>

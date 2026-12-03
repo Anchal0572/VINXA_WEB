@@ -196,11 +196,13 @@ async def index_meeting(
         for draft_chunk, _ in chunk_pairs:
             draft_chunk.raw_lines = [redact_pii_text(ln) for ln in draft_chunk.raw_lines]
 
-    texts_to_embed = [
-        redact_pii_text(ctx) if redact_enabled else ctx for _, ctx in chunk_pairs
-    ]
+    texts_to_embed = [redact_pii_text(ctx) if redact_enabled else ctx for _, ctx in chunk_pairs]
     summary = db.scalar(select(Summary).where(Summary.meeting_id == meeting.id))
-    summary_tldr = redact_pii_text(summary.tldr) if (summary and redact_enabled) else (summary.tldr if summary else "")
+    summary_tldr = (
+        redact_pii_text(summary.tldr)
+        if (summary and redact_enabled)
+        else (summary.tldr if summary else "")
+    )
     summary_text = (
         f"Meeting: {meeting.title}\nSummary: {summary_tldr}"
         if summary is not None

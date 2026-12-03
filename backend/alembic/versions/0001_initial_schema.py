@@ -5,15 +5,16 @@ Revises:
 Create Date: 2026-11-30 17:42:00.000000
 
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
 
 import pgvector.sqlalchemy
 import sqlalchemy as sa
-from alembic import op
 from sqlalchemy.dialects import postgresql
 
+from alembic import op
 from app.core.config import get_settings
 
 revision: str = "0001_initial_schema"

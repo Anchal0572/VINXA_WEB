@@ -14,7 +14,9 @@ export default function SettingsPage() {
   const [autoSend, setAutoSend] = useState(false);
   const [telegramHandle, setTelegramHandle] = useState("");
   const [slackWebhook, setSlackWebhook] = useState("");
-  const [outputLanguage, setOutputLanguage] = useState<"en" | "hi" | "hinglish">("en");
+  const [outputLanguage, setOutputLanguage] = useState<
+    "en" | "hi" | "hinglish"
+  >("en");
   const [piiRedaction, setPiiRedaction] = useState(false);
   const [piiKeepOriginal, setPiiKeepOriginal] = useState(false);
 
@@ -57,7 +59,10 @@ export default function SettingsPage() {
       });
       toast("Settings saved");
     } catch (err) {
-      toast(err instanceof Error ? err.message : "Failed to save settings", "error");
+      toast(
+        err instanceof Error ? err.message : "Failed to save settings",
+        "error"
+      );
     }
   }
 
@@ -113,7 +118,9 @@ export default function SettingsPage() {
                   id="outputLanguage"
                   value={outputLanguage}
                   onChange={(e) =>
-                    setOutputLanguage(e.target.value as "en" | "hi" | "hinglish")
+                    setOutputLanguage(
+                      e.target.value as "en" | "hi" | "hinglish"
+                    )
                   }
                   className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm"
                 >
@@ -128,7 +135,8 @@ export default function SettingsPage() {
                   checked={piiRedaction}
                   onChange={(e) => setPiiRedaction(e.target.checked)}
                 />
-                Enable global PII redaction (masks phones, emails, cards, Aadhaar/PAN before LLM &amp; embeddings)
+                Enable global PII redaction (masks phones, emails, cards,
+                Aadhaar/PAN before LLM &amp; embeddings)
               </label>
               <label className="flex items-center gap-2.5 text-sm cursor-pointer">
                 <input

@@ -100,9 +100,9 @@ def build_recall_signature_headers(raw_body: bytes, secret: str, msg_id: str) ->
         key_bytes = secret.encode("utf-8")
 
     signed_content = f"{msg_id}.{timestamp}.".encode() + raw_body
-    sig = base64.b64encode(
-        hmac.new(key_bytes, signed_content, hashlib.sha256).digest()
-    ).decode("utf-8")
+    sig = base64.b64encode(hmac.new(key_bytes, signed_content, hashlib.sha256).digest()).decode(
+        "utf-8"
+    )
     return {
         "webhook-id": msg_id,
         "webhook-timestamp": timestamp,

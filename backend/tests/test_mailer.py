@@ -49,7 +49,9 @@ async def test_personalized_email_drafts_filtering_and_send(tmp_path: Path) -> N
         )
         from app.core.security import create_access_token
 
-        client.headers.update({"Authorization": f"Bearer {create_access_token(user.id, user.email)}"})
+        client.headers.update(
+            {"Authorization": f"Bearer {create_access_token(user.id, user.email)}"}
+        )
         meeting = create_meeting(
             db,
             MeetingCreate(

@@ -157,8 +157,8 @@ export function EmailsTab({ meetingId }: { meetingId: string }) {
                       email.status === "sent"
                         ? "success"
                         : email.status === "failed"
-                        ? "destructive"
-                        : "secondary"
+                          ? "destructive"
+                          : "secondary"
                     }
                   >
                     {email.status}

@@ -116,15 +116,12 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         if not settings.RATE_LIMIT_ENABLED or request.url.path in {"/health", "/metrics"}:
             return await call_next(request)
 
-        client_ip = (
-            request.headers.get("X-Forwarded-For", "").split(",")[0].strip()
-            or (request.client.host if request.client else "unknown")
+        client_ip = request.headers.get("X-Forwarded-For", "").split(",")[0].strip() or (
+            request.client.host if request.client else "unknown"
         )
         is_auth_route = request.url.path.startswith("/api/auth/")
         ip_limit = (
-            settings.AUTH_RATE_LIMIT_PER_MINUTE
-            if is_auth_route
-            else settings.RATE_LIMIT_PER_MINUTE
+            settings.AUTH_RATE_LIMIT_PER_MINUTE if is_auth_route else settings.RATE_LIMIT_PER_MINUTE
         )
         scope = "auth_ip" if is_auth_route else "ip"
         allowed, retry_after = await check_rate_limit(f"{scope}:{client_ip}", ip_limit)

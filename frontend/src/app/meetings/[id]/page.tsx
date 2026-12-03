@@ -54,7 +54,9 @@ export default function MeetingDetailPage() {
   const [chatLoading, setChatLoading] = useState(false);
 
   // Live Assistance state (Catch me up & Live Ask)
-  const [catchupData, setCatchupData] = useState<LiveCatchupResponse | null>(null);
+  const [catchupData, setCatchupData] = useState<LiveCatchupResponse | null>(
+    null
+  );
   const [catchupLoading, setCatchupLoading] = useState(false);
   const [liveQuestion, setLiveQuestion] = useState("");
   const [liveAskData, setLiveAskData] = useState<LiveAskResponse | null>(null);
@@ -135,11 +137,19 @@ export default function MeetingDetailPage() {
 
   useEffect(() => {
     if (meetingQuery.data?.status === "completed") {
-      queryClient.invalidateQueries({ queryKey: ["meeting-transcript", meetingId] });
-      queryClient.invalidateQueries({ queryKey: ["meeting-summary", meetingId] });
+      queryClient.invalidateQueries({
+        queryKey: ["meeting-transcript", meetingId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["meeting-summary", meetingId],
+      });
       queryClient.invalidateQueries({ queryKey: ["meeting-stats", meetingId] });
-      queryClient.invalidateQueries({ queryKey: ["meeting-action-items", meetingId] });
-      queryClient.invalidateQueries({ queryKey: ["meeting-emails", meetingId] });
+      queryClient.invalidateQueries({
+        queryKey: ["meeting-action-items", meetingId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["meeting-emails", meetingId],
+      });
     }
   }, [meetingQuery.data?.status, meetingId, queryClient]);
 
@@ -357,7 +367,9 @@ export default function MeetingDetailPage() {
                     </div>
                   </div>
                   <Badge
-                    variant={c.status === "overdue" ? "destructive" : "secondary"}
+                    variant={
+                      c.status === "overdue" ? "destructive" : "secondary"
+                    }
                   >
                     {c.status}
                   </Badge>
@@ -492,7 +504,9 @@ export default function MeetingDetailPage() {
                       )}
                       {catchupData.open_questions.length > 0 && (
                         <div>
-                          <span className="font-semibold">Open questions: </span>
+                          <span className="font-semibold">
+                            Open questions:{" "}
+                          </span>
                           {catchupData.open_questions.join("; ")}
                         </div>
                       )}
@@ -539,7 +553,8 @@ export default function MeetingDetailPage() {
                               onClick={() => handleSeekMs(c.start_ms)}
                               className="block text-left text-[11px] text-primary hover:underline"
                             >
-                              [{c.speaker} · {formatMs(c.start_ms)}] &ldquo;{c.quote}&rdquo;
+                              [{c.speaker} · {formatMs(c.start_ms)}] &ldquo;
+                              {c.quote}&rdquo;
                             </button>
                           ))}
                         </div>
@@ -653,7 +668,8 @@ export default function MeetingDetailPage() {
                           className="flex items-start justify-between gap-2"
                         >
                           <span>
-                            <strong>{uq.asker}:</strong> &ldquo;{uq.quote}&rdquo;
+                            <strong>{uq.asker}:</strong> &ldquo;{uq.quote}
+                            &rdquo;
                           </span>
                           <button
                             type="button"

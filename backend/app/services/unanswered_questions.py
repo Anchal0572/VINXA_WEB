@@ -30,9 +30,33 @@ _QUESTION_STARTERS = (
 )
 
 _STOPWORDS = {
-    "what", "when", "where", "which", "who", "why", "how", "should", "could",
-    "would", "will", "this", "that", "with", "from", "about", "have", "there",
-    "their", "they", "been", "into", "kya", "kab", "kaise", "hai", "hain",
+    "what",
+    "when",
+    "where",
+    "which",
+    "who",
+    "why",
+    "how",
+    "should",
+    "could",
+    "would",
+    "will",
+    "this",
+    "that",
+    "with",
+    "from",
+    "about",
+    "have",
+    "there",
+    "their",
+    "they",
+    "been",
+    "into",
+    "kya",
+    "kab",
+    "kaise",
+    "hai",
+    "hain",
 }
 
 
@@ -48,11 +72,7 @@ def is_question_text(text: str) -> bool:
 
 
 def _content_tokens(text: str) -> set[str]:
-    return {
-        t
-        for t in re.findall(r"[a-z0-9]{3,}", text.lower())
-        if t not in _STOPWORDS
-    }
+    return {t for t in re.findall(r"[a-z0-9]{3,}", text.lower()) if t not in _STOPWORDS}
 
 
 def detect_unanswered_questions(db: Session, meeting: Meeting) -> list[dict[str, Any]]:
@@ -86,7 +106,10 @@ def detect_unanswered_questions(db: Session, meeting: Meeting) -> list[dict[str,
             later_tokens = _content_tokens(later.text)
             overlap = len(q_tokens & later_tokens) if q_tokens else 0
             if overlap >= 1 or (
-                not q_tokens and any(w in later.text.lower() for w in ("yes", "no", "haan", "nahi", "sure", "done"))
+                not q_tokens
+                and any(
+                    w in later.text.lower() for w in ("yes", "no", "haan", "nahi", "sure", "done")
+                )
             ):
                 answered = True
                 break

@@ -159,9 +159,7 @@ class TranscriptSegment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     """Normalized utterance segment with speaker attribution and overlap metadata."""
 
     __tablename__ = "transcript_segments"
-    __table_args__ = (
-        Index("ix_transcript_segments_meeting_start_ms", "meeting_id", "start_ms"),
-    )
+    __table_args__ = (Index("ix_transcript_segments_meeting_start_ms", "meeting_id", "start_ms"),)
 
     meeting_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),

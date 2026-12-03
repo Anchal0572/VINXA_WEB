@@ -248,9 +248,7 @@ class GeminiLLMClient(LLMClientBase):
                             continue
                         resp.raise_for_status()
                         data = resp.json()
-                        all_embeddings.extend(
-                            list(item["values"]) for item in data["embeddings"]
-                        )
+                        all_embeddings.extend(list(item["values"]) for item in data["embeddings"])
                         break
                     except (httpx.TimeoutException, httpx.TransportError):
                         if attempt < self.max_retries:
@@ -469,9 +467,7 @@ class MockLLMClient(LLMClientBase):
         )
         prev_bullets: list[str] = []
         if "Previous summary:" in prompt:
-            prev_section = prompt.split("Previous summary:", 1)[1].split(
-                "Previous topic:", 1
-            )[0]
+            prev_section = prompt.split("Previous summary:", 1)[1].split("Previous topic:", 1)[0]
             prev_bullets = [
                 ln.strip().lstrip("- ").strip()
                 for ln in prev_section.splitlines()
@@ -501,7 +497,9 @@ class MockLLMClient(LLMClientBase):
             low = text.lower()
             if any(k in low for k in ("decide", "decided", "agreed", "finalize", "approved")):
                 decisions.append(f"{text}{suffix}")
-            if text.endswith("?") or any(k in low for k in ("open question", "should we", "what about")):
+            if text.endswith("?") or any(
+                k in low for k in ("open question", "should we", "what about")
+            ):
                 questions.append(f"{text}{suffix}")
             if req_first and len(req_first) >= 3 and req_first in low:
                 mentions.append(f"{speaker}: {text}{suffix}")
@@ -555,7 +553,9 @@ class MockLLMClient(LLMClientBase):
                         "description": txt,
                         "owner_name": p["speaker"].strip(),
                         "due_date": None,
-                        "priority": "high" if "friday" in lowered or "tonight" in lowered else "medium",
+                        "priority": (
+                            "high" if "friday" in lowered or "tonight" in lowered else "medium"
+                        ),
                         "timestamp_ms": int(p["start_ms"]),
                         "source_quote": txt,
                         "uncertain": False,
@@ -596,9 +596,7 @@ class MockLLMClient(LLMClientBase):
                 }
             ],
             "action_items": action_items,
-            "open_questions": [
-                p["text"].strip() for p in parsed if "?" in p["text"]
-            ],
+            "open_questions": [p["text"].strip() for p in parsed if "?" in p["text"]],
             "risks_or_blockers": [],
             "sentiment": {
                 "overall": "positive",
