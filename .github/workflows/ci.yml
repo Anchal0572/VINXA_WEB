@@ -44,6 +44,8 @@ jobs:
           npm run lint
           npm run format:check
       - name: Build
+        env:
+          NEXT_PUBLIC_USE_MOCK: "true"
         run: npm run build
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
