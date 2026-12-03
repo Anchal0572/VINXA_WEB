@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { RefreshCw, Sparkles } from "lucide-react";
+import { FileDown, RefreshCw, Share2, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { AnalyticsTab } from "@/components/meeting/analytics-tab";
 import { EmailsTab } from "@/components/meeting/emails-tab";
@@ -335,6 +335,38 @@ export default function MeetingDetailPage() {
                 Leave Call
               </Button>
             )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={async () => {
+                try {
+                  const res = await api.createMeetingShare(meeting.id);
+                  const url = `${window.location.origin}/share/${res.share_token}`;
+                  await navigator.clipboard?.writeText(url);
+                  toast(
+                    `Read-only share link copied: /share/${res.share_token}`
+                  );
+                } catch (err) {
+                  toast(
+                    err instanceof Error ? err.message : "Share failed",
+                    "error"
+                  );
+                }
+              }}
+            >
+              <Share2 className="mr-1.5 h-3.5 w-3.5" />
+              Share Notes
+            </Button>
+            <a
+              href={`${API_BASE_URL}/api/meetings/${meeting.id}/pdf`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Button variant="outline" size="sm">
+                <FileDown className="mr-1.5 h-3.5 w-3.5" />
+                PDF
+              </Button>
+            </a>
           </div>
         ) : null}
 

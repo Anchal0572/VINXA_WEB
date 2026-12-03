@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Radio, Search } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { AlertTriangle, Bookmark, Radio, Search } from "lucide-react";
 import { formatMs } from "@/components/meeting-helpers";
+import { useToast } from "@/components/providers";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { API_BASE_URL, USE_MOCK } from "@/lib/api/client";
+import { API_BASE_URL, USE_MOCK, api } from "@/lib/api/client";
 import type { TranscriptPageResponse } from "@/lib/api/mock-data";
 
 type SegmentItem = TranscriptPageResponse["items"][number];
@@ -53,10 +55,32 @@ export function TranscriptTab({
   currentTimeMs: number;
   onSeekMs: (ms: number) => void;
 }) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [liveItems, setLiveItems] = useState<SegmentItem[]>(initialItems);
   const [isLiveConnected, setIsLiveConnected] = useState(false);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  const highlightsQuery = useQuery({
+    queryKey: ["meeting-soundbites", meetingId],
+    queryFn: () => api.listSoundbites(meetingId),
+  });
+
+  const highlightMutation = useMutation({
+    mutationFn: (seg: SegmentItem) =>
+      api.createSoundbite(meetingId, {
+        start_ms: seg.start_ms,
+        end_ms: seg.end_ms,
+        title: `${seg.speaker_name} @ ${formatMs(seg.start_ms)}`,
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["meeting-soundbites", meetingId],
+      });
+      toast("Moment highlighted");
+    },
+  });
 
   useEffect(() => {
     setLiveItems(initialItems);
@@ -170,6 +194,25 @@ export function TranscriptTab({
         )}
       </div>
 
+      {(highlightsQuery.data || []).length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border bg-muted/30 p-2">
+          <span className="flex items-center gap-1 px-1 text-xs font-medium text-muted-foreground">
+            <Bookmark className="h-3 w-3 text-amber-500" />
+            Highlights:
+          </span>
+          {(highlightsQuery.data || []).map((clip) => (
+            <button
+              key={clip.id}
+              type="button"
+              onClick={() => onSeekMs(clip.start_ms)}
+              className="rounded-full border bg-background px-2.5 py-0.5 text-xs hover:bg-accent"
+            >
+              {clip.title}
+            </button>
+          ))}
+        </div>
+      )}
+
       {blocks.length === 0 ? (
         <div className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
           {isInProgress
@@ -278,6 +321,24 @@ export function TranscriptTab({
                       </span>
                     )}
                     {formatMs(item.start_ms)}
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      title="Highlight moment"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        highlightMutation.mutate(item);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.stopPropagation();
+                          highlightMutation.mutate(item);
+                        }
+                      }}
+                      className="rounded p-0.5 hover:bg-accent hover:text-amber-500"
+                    >
+                      <Bookmark className="h-3.5 w-3.5" />
+                    </span>
                   </span>
                 </div>
                 <p className="text-sm leading-relaxed">

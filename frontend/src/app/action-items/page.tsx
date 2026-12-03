@@ -3,17 +3,26 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Send } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { useToast } from "@/components/providers";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/lib/api/client";
 
 export default function ActionItemsPage() {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const [statusFilter, setStatusFilter] = useState<"open" | "done" | "">(
     "open"
   );
+  const [webhookUrl, setWebhookUrl] = useState("");
+  const [webhookTarget, setWebhookTarget] = useState<
+    "jira" | "azure_devops" | "custom"
+  >("jira");
 
   const query = useQuery({
     queryKey: ["action-items", statusFilter],
@@ -26,6 +35,25 @@ export default function ActionItemsPage() {
       api.updateActionItem(id, { status }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["action-items"] });
+    },
+  });
+
+  const webhookMutation = useMutation({
+    mutationFn: () =>
+      api.exportActionItemsWebhook({
+        webhook_url: webhookUrl.trim(),
+        target: webhookTarget,
+      }),
+    onSuccess: (res) => {
+      toast(
+        `Sent ${res.sent_count} action item(s) to ${res.target} (${res.status})`
+      );
+    },
+    onError: (err) => {
+      toast(
+        err instanceof Error ? err.message : "Webhook export failed",
+        "error"
+      );
     },
   });
 
@@ -54,6 +82,40 @@ export default function ActionItemsPage() {
             <option value="">All</option>
           </select>
         </div>
+
+        <Card>
+          <CardContent className="flex flex-wrap items-center gap-2 p-3">
+            <select
+              aria-label="Webhook target"
+              className="h-9 rounded-md border border-input bg-background px-2.5 text-sm"
+              value={webhookTarget}
+              onChange={(e) =>
+                setWebhookTarget(
+                  e.target.value as "jira" | "azure_devops" | "custom"
+                )
+              }
+            >
+              <option value="jira">Jira Webhook</option>
+              <option value="azure_devops">Azure DevOps Webhook</option>
+              <option value="custom">Custom Webhook</option>
+            </select>
+            <Input
+              type="url"
+              placeholder="https://your-jira-or-ado-webhook-url..."
+              value={webhookUrl}
+              onChange={(e) => setWebhookUrl(e.target.value)}
+              className="min-w-[240px] flex-1"
+            />
+            <Button
+              size="sm"
+              onClick={() => webhookMutation.mutate()}
+              disabled={!webhookUrl.trim() || webhookMutation.isPending}
+            >
+              <Send className="mr-1.5 h-3.5 w-3.5" />
+              {webhookMutation.isPending ? "Sending..." : "Send Webhook"}
+            </Button>
+          </CardContent>
+        </Card>
 
         <Card>
           <CardContent className="p-0">

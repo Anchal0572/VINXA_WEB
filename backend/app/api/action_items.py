@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import uuid
+from typing import Literal
+from urllib.parse import urlparse
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.core.security import get_current_user
 from app.db.session import get_db
 from app.models.enums import ActionItemStatus
@@ -15,6 +20,16 @@ from app.models.user import User
 from app.schemas.insights import ActionItemRead, ActionItemUpdate
 
 router = APIRouter(prefix="/api/action-items", tags=["action-items"])
+
+
+def _validate_webhook_url(url: str) -> str:
+    parsed = urlparse(url.strip())
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError("Webhook URL must use https:// with a valid hostname.")
+    host = parsed.hostname.lower()
+    if host in {"localhost", "127.0.0.1", "0.0.0.0", "::1"} or host.startswith("169.254."):
+        raise ValueError("Private or loopback webhook URLs are not allowed.")
+    return url.strip()
 
 
 @router.get("", response_model=list[ActionItemRead])
@@ -70,3 +85,92 @@ def update_action_item_endpoint(
     db.commit()
     db.refresh(item)
     return ActionItemRead.model_validate(item)
+
+
+class ActionItemWebhookRequest(BaseModel):
+    """Export action items to Jira, Azure DevOps, or a custom webhook."""
+
+    webhook_url: str
+    target: Literal["jira", "azure_devops", "custom"] = "jira"
+    meeting_id: uuid.UUID | None = None
+    action_item_ids: list[uuid.UUID] | None = None
+
+
+@router.post("/webhook")
+async def export_action_items_webhook_endpoint(
+    payload: ActionItemWebhookRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict[str, object]:
+    """Send selected or open action items to Jira, Azure DevOps, or a custom webhook."""
+    try:
+        _validate_webhook_url(payload.webhook_url)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    stmt = (
+        select(ActionItem)
+        .join(Meeting, Meeting.id == ActionItem.meeting_id)
+        .where(Meeting.owner_id == current_user.id)
+    )
+    if payload.meeting_id is not None:
+        stmt = stmt.where(ActionItem.meeting_id == payload.meeting_id)
+    if payload.action_item_ids:
+        stmt = stmt.where(ActionItem.id.in_(payload.action_item_ids))
+    else:
+        stmt = stmt.where(ActionItem.status == ActionItemStatus.OPEN)
+
+    items = list(db.scalars(stmt.limit(50)).all())
+    if not items:
+        return {"sent_count": 0, "failed_count": 0, "target": payload.target, "status": "no_items"}
+
+    settings = get_settings()
+    sent = 0
+    failed = 0
+
+    for item in items:
+        if payload.target == "jira":
+            body: object = {
+                "fields": {
+                    "summary": item.description[:200],
+                    "description": f"Owner: {item.owner_name} | Priority: {item.priority} | Due: {item.due_date or 'N/A'}",
+                    "labels": ["vinxa", "meeting-action-item"],
+                }
+            }
+        elif payload.target == "azure_devops":
+            body = [
+                {"op": "add", "path": "/fields/System.Title", "value": item.description[:200]},
+                {
+                    "op": "add",
+                    "path": "/fields/System.Description",
+                    "value": f"Owner: {item.owner_name} | Priority: {item.priority} | Due: {item.due_date or 'N/A'}",
+                },
+            ]
+        else:
+            body = {
+                "event": "vinxa.action_item",
+                "id": str(item.id),
+                "owner_name": item.owner_name,
+                "description": item.description,
+                "priority": item.priority,
+                "due_date": item.due_date.isoformat() if item.due_date else None,
+            }
+
+        if settings.MOCK_MODE:
+            sent += 1
+            continue
+
+        try:
+            async with httpx.AsyncClient(timeout=8.0) as client:
+                resp = await client.post(payload.webhook_url, json=body)
+                resp.raise_for_status()
+            sent += 1
+        except Exception:
+            failed += 1
+
+    return {
+        "sent_count": sent,
+        "failed_count": failed,
+        "target": payload.target,
+        "status": "sent" if failed == 0 else "partial",
+    }

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Bot, CheckSquare, Clock, Video } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { BrowserRecorder } from "@/components/browser-recorder";
 import {
   detectPlatformFromUrl,
   PlatformPill,
@@ -177,6 +178,9 @@ export default function DashboardPage() {
             </Card>
           </Link>
         </div>
+
+        {/* Browser Mic / Shared Tab Live Recorder */}
+        <BrowserRecorder />
 
         {/* Send Vinxa Bot Box */}
         <Card className="border-primary/20">

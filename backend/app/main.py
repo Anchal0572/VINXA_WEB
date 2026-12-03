@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.action_items import router as action_items_router
 from app.api.admin import router as admin_router
 from app.api.auth import router as auth_router
+from app.api.browser_capture import router as browser_capture_router
 from app.api.chat import router as chat_router
 from app.api.commitments import router as commitments_router
 from app.api.emails import router as emails_router
@@ -48,6 +49,7 @@ def create_app() -> FastAPI:
     app.include_router(admin_router)
     app.include_router(auth_router)
     app.include_router(meetings_router)
+    app.include_router(browser_capture_router)
     app.include_router(live_assist_router)
     app.include_router(action_items_router)
     app.include_router(chat_router)

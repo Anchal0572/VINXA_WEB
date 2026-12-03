@@ -117,6 +117,40 @@ def create_soundbite_endpoint(
     }
 
 
+@router.get("/api/meetings/{meeting_id}/soundbites")
+def list_soundbites_endpoint(
+    meeting_id: uuid.UUID,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[dict[str, Any]]:
+    """List saved highlight soundbites for a meeting."""
+    from app.models.features import Soundbite
+
+    meeting = get_meeting_for_user(db, meeting_id, current_user.id)
+    if meeting is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Meeting not found.")
+    clips = list(
+        db.scalars(
+            select(Soundbite)
+            .where(Soundbite.meeting_id == meeting_id)
+            .order_by(Soundbite.start_ms.asc())
+        ).all()
+    )
+    return [
+        {
+            "id": str(c.id),
+            "meeting_id": str(c.meeting_id),
+            "share_token": c.share_token,
+            "title": c.title,
+            "start_ms": c.start_ms,
+            "end_ms": c.end_ms,
+            "speaker_names": c.speaker_names,
+            "text": c.text,
+        }
+        for c in clips
+    ]
+
+
 @router.get("/api/soundbites/{share_token}")
 def get_soundbite_endpoint(
     share_token: str,
@@ -173,13 +207,43 @@ def access_shared_meeting_endpoint(
     except PermissionError as exc:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
 
+    from app.models.intelligence import ActionItem
+
+    action_items = list(
+        db.scalars(select(ActionItem).where(ActionItem.meeting_id == meeting.id)).all()
+    )
     return {
         "meeting": {
             "id": str(meeting.id),
             "title": meeting.title,
             "platform": meeting.platform.value,
+            "created_at": meeting.created_at.isoformat(),
+            "health": meeting.health,
         },
-        "summary": {"tldr": summary.tldr} if summary else None,
+        "summary": (
+            {
+                "tldr": summary.tldr,
+                "decisions": summary.decisions or [],
+                "unanswered_questions": (
+                    summary.detailed.get("unanswered_questions", [])
+                    if isinstance(summary.detailed, dict)
+                    else []
+                ),
+            }
+            if summary
+            else None
+        ),
+        "action_items": [
+            {
+                "id": str(ai.id),
+                "owner_name": ai.owner_name,
+                "description": ai.description,
+                "due_date": ai.due_date.isoformat() if ai.due_date else None,
+                "priority": ai.priority,
+                "status": ai.status.value,
+            }
+            for ai in action_items
+        ],
         "segments": [
             {
                 "speaker_name": s.speaker_name,

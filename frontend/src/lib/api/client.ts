@@ -503,4 +503,140 @@ export const api = {
       body: JSON.stringify({ question }),
     });
   },
+  createBrowserSession: async (payload?: {
+    title?: string;
+    language?: string;
+    pii_redaction_enabled?: boolean | null;
+    speaker_name?: string;
+  }): Promise<MeetingWithHealth> => {
+    if (USE_MOCK) {
+      return {
+        ...MOCK_MEETINGS[0],
+        id: crypto.randomUUID(),
+        title: payload?.title || "Browser Recording",
+        platform: "other",
+        status: "in_call",
+      };
+    }
+    return apiFetch<MeetingWithHealth>("/api/meetings/browser-session", {
+      method: "POST",
+      body: JSON.stringify(payload || {}),
+    });
+  },
+  stopBrowserSession: async (meetingId: string): Promise<MeetingWithHealth> => {
+    if (USE_MOCK) return MOCK_MEETINGS[0];
+    return apiFetch<MeetingWithHealth>(
+      `/api/meetings/${meetingId}/browser-session/stop`,
+      { method: "POST" }
+    );
+  },
+  createMeetingShare: async (
+    meetingId: string,
+    password?: string
+  ): Promise<{
+    id: string;
+    share_token: string;
+    password_protected: boolean;
+  }> => {
+    if (USE_MOCK) {
+      return {
+        id: "mock-share",
+        share_token: "mock-share-token",
+        password_protected: Boolean(password),
+      };
+    }
+    return apiFetch(`/api/meetings/${meetingId}/share`, {
+      method: "POST",
+      body: JSON.stringify(password ? { password } : {}),
+    });
+  },
+  accessSharedMeeting: async (
+    shareToken: string,
+    password?: string
+  ): Promise<{
+    meeting: {
+      id: string;
+      title: string;
+      platform: string;
+      created_at?: string;
+      health?: { score: number } | null;
+    };
+    summary: {
+      tldr: string;
+      decisions?: Array<{ text: string; decided_by?: string }>;
+      unanswered_questions?: Array<{
+        speaker?: string;
+        quote: string;
+        start_ms?: number;
+      }>;
+    } | null;
+    action_items?: Array<{
+      id: string;
+      owner_name: string;
+      description: string;
+      due_date?: string | null;
+      priority: string;
+      status: string;
+    }>;
+    segments: Array<{
+      speaker_name: string;
+      start_ms: number;
+      end_ms: number;
+      text: string;
+    }>;
+  }> => {
+    return apiFetch(`/api/share/${shareToken}`, {
+      method: "POST",
+      body: JSON.stringify(password ? { password } : {}),
+    });
+  },
+  listSoundbites: async (
+    meetingId: string
+  ): Promise<
+    Array<{
+      id: string;
+      meeting_id: string;
+      share_token: string;
+      title: string;
+      start_ms: number;
+      end_ms: number;
+      speaker_names: string[];
+      text: string;
+    }>
+  > => {
+    if (USE_MOCK) return [];
+    return apiFetch(`/api/meetings/${meetingId}/soundbites`);
+  },
+  createSoundbite: async (
+    meetingId: string,
+    payload: { start_ms: number; end_ms: number; title?: string }
+  ): Promise<{
+    id: string;
+    share_token: string;
+    title: string;
+    start_ms: number;
+    end_ms: number;
+    text: string;
+  }> => {
+    return apiFetch(`/api/meetings/${meetingId}/soundbites`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+  exportActionItemsWebhook: async (payload: {
+    webhook_url: string;
+    target: "jira" | "azure_devops" | "custom";
+    meeting_id?: string;
+    action_item_ids?: string[];
+  }): Promise<{
+    sent_count: number;
+    failed_count: number;
+    target: string;
+    status: string;
+  }> => {
+    return apiFetch("/api/action-items/webhook", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
 };
