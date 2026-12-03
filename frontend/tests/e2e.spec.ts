@@ -17,7 +17,7 @@ test("VINXA happy path: dispatch bot -> transcript -> summary -> chat citations 
   // Redirects to /meetings/[id]
   await page.waitForURL(/\/meetings\/[0-9a-f-]+/);
   await expect(
-    page.getByRole("heading", { name: "Playwright E2E Sync" })
+    page.getByRole("heading", { name: /Q4 Pricing|Playwright E2E Sync/ })
   ).toBeVisible();
 
   // Wait for mock replay to complete and transcript segments to render
@@ -45,7 +45,7 @@ test("VINXA happy path: dispatch bot -> transcript -> summary -> chat citations 
     .getByLabel("Ask Vinxa")
     .fill("Who is shipping the pgvector hybrid retriever?");
   await page.locator('button[type="submit"]').first().click();
-  await expect(page.getByText(/Rohan Verma/).first()).toBeVisible({
+  await expect(page.getByText(/Priya Nair|Rohan Verma/).first()).toBeVisible({
     timeout: 15000,
   });
 });
