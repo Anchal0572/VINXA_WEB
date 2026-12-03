@@ -6,7 +6,10 @@ VINXA is an AI meeting-notes and memory platform for teams. It dispatches a meet
 
 ## Key Features
 
+- **Browser Mic & Shared Tab Recording (No Bot Needed)**: Record directly from microphone, shared browser tab (`getDisplayMedia`), or both (`AudioContext` mix) via WebSocket (`WS /ws/meetings/{id}/audio`) to Deepgram with `<2s` lag on Chrome and Edge.
 - **Live Bot Dispatch & Replay Demo**: Send VINXA to any Google Meet / Zoom / Teams URL, or click **Replay demo meeting** (`POST /api/meetings/replay-demo`) to stream a heavy-overlap meeting through the real webhook → Arq worker → SSE pipeline.
+- **Shareable Read-Only Notes (`/share/[token]`) & Live Highlights**: One-click **Share Notes** link (with optional password), plus live `Bookmark` moment highlighting with instant timestamp jump.
+- **Jira / Azure DevOps Webhook Export**: Export open or selected action items directly to Jira, Azure DevOps, or custom webhooks (`POST /api/action-items/webhook`).
 - **Hybrid Speaker Diarization & Overlap Attribution**: Resolves speaker turns across participant audio streams and active-speaker events (`100%` segment/word accuracy in eval harness).
 - **Live Assistance (`Catch me up` & `Live Ask`)**: Get an instant mid-meeting summary or ask questions about the ongoing call with speaker-attributed citations.
 - **Cross-Meeting Cited RAG (`/chat`)**: Hybrid vector (`pgvector`) + full-text (`tsvector`) + RRF fusion & chronological timeline queries (`"How did our pricing decision change over time?"`) with strict grounding.
