@@ -5,7 +5,7 @@ import hmac
 import secrets
 import time
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 import jwt
 from argon2 import PasswordHasher
@@ -77,13 +77,17 @@ def decode_access_token(token: str) -> uuid.UUID | None:
 def set_auth_cookies(response: Response, token: str) -> str:
     """Set httpOnly JWT cookie and readable double-submit CSRF cookie."""
     settings = get_settings()
-    secure = settings.APP_ENV.lower() == "production"
+    secure = (
+        settings.APP_ENV.lower() == "production"
+        or settings.PUBLIC_BASE_URL.lower().startswith("https://")
+    )
+    samesite_mode: Literal["lax", "strict", "none"] = "none" if secure else "lax"
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
         httponly=True,
         secure=secure,
-        samesite="lax",
+        samesite=samesite_mode,
         max_age=settings.JWT_EXPIRY_SECONDS,
         path="/",
     )
@@ -93,7 +97,7 @@ def set_auth_cookies(response: Response, token: str) -> str:
         value=csrf_token,
         httponly=False,
         secure=secure,
-        samesite="lax",
+        samesite=samesite_mode,
         max_age=settings.JWT_EXPIRY_SECONDS,
         path="/",
     )
@@ -102,8 +106,14 @@ def set_auth_cookies(response: Response, token: str) -> str:
 
 def clear_auth_cookies(response: Response) -> None:
     """Clear auth and CSRF cookies."""
-    response.delete_cookie(key=COOKIE_NAME, path="/")
-    response.delete_cookie(key=CSRF_COOKIE_NAME, path="/")
+    settings = get_settings()
+    secure = (
+        settings.APP_ENV.lower() == "production"
+        or settings.PUBLIC_BASE_URL.lower().startswith("https://")
+    )
+    samesite_mode: Literal["lax", "strict", "none"] = "none" if secure else "lax"
+    response.delete_cookie(key=COOKIE_NAME, path="/", secure=secure, samesite=samesite_mode)
+    response.delete_cookie(key=CSRF_COOKIE_NAME, path="/", secure=secure, samesite=samesite_mode)
 
 
 def _extract_token(
