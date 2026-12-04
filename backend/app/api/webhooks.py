@@ -24,13 +24,25 @@ _MOCK_FALLBACK_SECRET = "whsec_bW9ja19zZWNyZXRfZm9yX3Zpbnhh"
 
 
 async def enqueue_recall_event(event_id: str, payload: dict[str, Any]) -> None:
-    """Enqueue a verified Recall webhook payload to the Arq Redis worker."""
+    """Enqueue to Arq worker if alive, otherwise process in-process so single-container deploys work."""
+    import asyncio
+
     settings = get_settings()
-    pool = await create_pool(RedisSettings.from_dsn(settings.REDIS_URL))
     try:
-        await pool.enqueue_job("process_recall_webhook_event", event_id, payload)
-    finally:
-        await pool.close()
+        pool = await create_pool(RedisSettings.from_dsn(settings.REDIS_URL))
+        try:
+            worker_keys = await pool.keys("arq:health-check*")
+            if worker_keys:
+                await pool.enqueue_job("process_recall_webhook_event", event_id, payload)
+                return
+        finally:
+            await pool.aclose()
+    except Exception as exc:
+        logger.warning("Redis/Arq check failed (%s); processing event_id=%s inline", exc, event_id)
+
+    from app.workers.worker import process_recall_webhook_event
+
+    asyncio.create_task(process_recall_webhook_event({}, event_id, payload))
 
 
 @router.post("/recall", response_model=WebhookAckResponse, status_code=status.HTTP_200_OK)

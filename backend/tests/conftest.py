@@ -8,6 +8,7 @@ import pytest
 # Ensure tests run deterministically in mock mode with predictable test secrets,
 # even when a developer's local .env has live API keys and MOCK_MODE=false.
 os.environ["MOCK_MODE"] = "true"
+os.environ["PUBLIC_BASE_URL"] = "http://localhost:8000"
 os.environ["RECALL_WEBHOOK_SECRET"] = ""
 os.environ["REQUIRE_AUTH"] = "false"
 os.environ["RATE_LIMIT_ENABLED"] = "false"
