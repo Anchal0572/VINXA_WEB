@@ -1,21 +1,21 @@
 from __future__ import annotations
 
-import secrets
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy.orm import Session
 
-from app.core.config import get_settings
 from app.core.security import (
     CSRF_COOKIE_NAME,
+    CSRF_HEADER_NAME,
     clear_auth_cookies,
     create_access_token,
     get_current_user,
     get_current_user_strict,
     hash_password,
     set_auth_cookies,
+    set_csrf_cookie,
     verify_password,
 )
 from app.db.session import get_db
@@ -52,17 +52,7 @@ class LoginRequest(BaseModel):
 @router.get("/csrf")
 def csrf_token_endpoint(response: Response) -> dict[str, str]:
     """Issue a double-submit CSRF cookie and return the token."""
-    settings = get_settings()
-    token = secrets.token_urlsafe(32)
-    response.set_cookie(
-        key=CSRF_COOKIE_NAME,
-        value=token,
-        httponly=False,
-        secure=settings.APP_ENV.lower() == "production",
-        samesite="lax",
-        max_age=settings.JWT_EXPIRY_SECONDS,
-        path="/",
-    )
+    token = set_csrf_cookie(response)
     return {"csrf_token": token}
 
 
@@ -117,8 +107,17 @@ def logout_endpoint(response: Response) -> dict[str, str]:
 
 
 @router.get("/me", response_model=UserRead)
-def me_endpoint(current_user: User = Depends(get_current_user_strict)) -> UserRead:
-    """Return the currently authenticated user from the httpOnly JWT cookie."""
+def me_endpoint(
+    request: Request,
+    response: Response,
+    current_user: User = Depends(get_current_user_strict),
+) -> UserRead:
+    """Return the currently authenticated user and expose/sync the CSRF token header."""
+    csrf_cookie = request.cookies.get(CSRF_COOKIE_NAME)
+    if csrf_cookie:
+        response.headers[CSRF_HEADER_NAME] = csrf_cookie
+    else:
+        set_csrf_cookie(response)
     return UserRead.model_validate(current_user)
 
 

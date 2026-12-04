@@ -24,7 +24,7 @@ import {
   API_BASE_URL,
   USE_MOCK,
   api,
-  getCsrfTokenFromCookie,
+  ensureCsrfToken,
   type LiveAskResponse,
   type LiveCatchupResponse,
 } from "@/lib/api/client";
@@ -225,7 +225,7 @@ export default function MeetingDetailPage() {
         scope: "meeting",
         meeting_ids: [meetingId],
       });
-      const csrfToken = getCsrfTokenFromCookie();
+      const csrfToken = await ensureCsrfToken();
       const resp = await fetch(
         `${API_BASE_URL}/api/chat/sessions/${sess.id}/messages`,
         {

@@ -74,14 +74,39 @@ def decode_access_token(token: str) -> uuid.UUID | None:
         return None
 
 
-def set_auth_cookies(response: Response, token: str) -> str:
-    """Set httpOnly JWT cookie and readable double-submit CSRF cookie."""
+def _cookie_security_flags() -> tuple[bool, Literal["lax", "strict", "none"]]:
+    """Return (secure, samesite) flags supporting HTTPS cross-origin deployments."""
     settings = get_settings()
     secure = (
         settings.APP_ENV.lower() == "production"
         or settings.PUBLIC_BASE_URL.lower().startswith("https://")
     )
     samesite_mode: Literal["lax", "strict", "none"] = "none" if secure else "lax"
+    return secure, samesite_mode
+
+
+def set_csrf_cookie(response: Response, csrf_token: str | None = None) -> str:
+    """Set the double-submit CSRF cookie and expose its value via X-CSRF-Token header."""
+    settings = get_settings()
+    secure, samesite_mode = _cookie_security_flags()
+    token = csrf_token or secrets.token_urlsafe(32)
+    response.set_cookie(
+        key=CSRF_COOKIE_NAME,
+        value=token,
+        httponly=False,
+        secure=secure,
+        samesite=samesite_mode,
+        max_age=settings.JWT_EXPIRY_SECONDS,
+        path="/",
+    )
+    response.headers[CSRF_HEADER_NAME] = token
+    return token
+
+
+def set_auth_cookies(response: Response, token: str) -> str:
+    """Set httpOnly JWT cookie and readable double-submit CSRF cookie."""
+    settings = get_settings()
+    secure, samesite_mode = _cookie_security_flags()
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
@@ -91,17 +116,7 @@ def set_auth_cookies(response: Response, token: str) -> str:
         max_age=settings.JWT_EXPIRY_SECONDS,
         path="/",
     )
-    csrf_token = secrets.token_urlsafe(32)
-    response.set_cookie(
-        key=CSRF_COOKIE_NAME,
-        value=csrf_token,
-        httponly=False,
-        secure=secure,
-        samesite=samesite_mode,
-        max_age=settings.JWT_EXPIRY_SECONDS,
-        path="/",
-    )
-    return csrf_token
+    return set_csrf_cookie(response)
 
 
 def clear_auth_cookies(response: Response) -> None:

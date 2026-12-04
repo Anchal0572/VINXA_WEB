@@ -21,7 +21,7 @@ import {
   API_BASE_URL,
   USE_MOCK,
   api,
-  getCsrfTokenFromCookie,
+  ensureCsrfToken,
 } from "@/lib/api/client";
 
 interface Citation {
@@ -111,7 +111,7 @@ export default function GlobalChatPage() {
         setSessionId(sid);
       }
 
-      const csrfToken = getCsrfTokenFromCookie();
+      const csrfToken = await ensureCsrfToken();
       const resp = await fetch(
         `${API_BASE_URL}/api/chat/sessions/${sid}/messages`,
         {

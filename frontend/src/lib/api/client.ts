@@ -133,20 +133,87 @@ export interface MeetingWithHealth extends MeetingRead {
   pii_keep_original?: boolean | null;
 }
 
+const CSRF_STORAGE_KEY = "vinxa_csrf_token";
+let cachedCsrfToken: string | null = null;
+
+function storeCsrfToken(token: string | null): void {
+  cachedCsrfToken = token;
+  if (typeof window === "undefined") return;
+  try {
+    if (token) {
+      window.sessionStorage.setItem(CSRF_STORAGE_KEY, token);
+    } else {
+      window.sessionStorage.removeItem(CSRF_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function getCsrfTokenFromCookie(): string | null {
-  if (typeof document === "undefined") return null;
+  if (typeof document === "undefined") return cachedCsrfToken;
   const match = document.cookie
     .split("; ")
     .find((row) => row.startsWith("vinxa_csrf="));
-  return match ? decodeURIComponent(match.split("=")[1] || "") : null;
+  if (match) {
+    const val = decodeURIComponent(match.split("=")[1] || "");
+    if (val) return val;
+  }
+  if (cachedCsrfToken) return cachedCsrfToken;
+  try {
+    const stored = window.sessionStorage.getItem(CSRF_STORAGE_KEY);
+    if (stored) {
+      cachedCsrfToken = stored;
+      return stored;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
 }
 
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+export async function ensureCsrfToken(
+  forceRefresh = false
+): Promise<string | null> {
+  if (!forceRefresh) {
+    const existing = getCsrfTokenFromCookie();
+    if (existing) return existing;
+  }
+  if (typeof window === "undefined" || USE_MOCK) return null;
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
+      credentials: "include",
+    });
+    const headerToken = res.headers.get("X-CSRF-Token");
+    if (headerToken) {
+      storeCsrfToken(headerToken);
+      return headerToken;
+    }
+  } catch {
+    // ignore network failure
+  }
+  return getCsrfTokenFromCookie();
+}
+
+const CSRF_EXEMPT_PATHS = new Set([
+  "/api/auth/login",
+  "/api/auth/signup",
+  "/api/auth/logout",
+]);
+
+async function apiFetch<T>(
+  path: string,
+  init?: RequestInit,
+  retriedCsrf = false
+): Promise<T> {
   const method = (init?.method || "GET").toUpperCase();
-  const csrfToken =
-    method !== "GET" && method !== "HEAD" && method !== "OPTIONS"
-      ? getCsrfTokenFromCookie()
-      : null;
+  const needsCsrf =
+    method !== "GET" &&
+    method !== "HEAD" &&
+    method !== "OPTIONS" &&
+    !CSRF_EXEMPT_PATHS.has(path);
+
+  const csrfToken = needsCsrf ? await ensureCsrfToken() : null;
 
   const res = await fetch(`${API_BASE_URL}${path}`, {
     ...init,
@@ -157,13 +224,30 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
       ...(init?.headers || {}),
     },
   });
+
+  const respCsrf = res.headers.get("X-CSRF-Token");
+  if (respCsrf) {
+    storeCsrfToken(respCsrf);
+  }
+
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
+    let code: string | undefined;
     try {
       const errBody = await res.json();
+      code = errBody?.error?.code;
       message = errBody?.error?.message || errBody?.detail || message;
     } catch {
       // ignore parse failure
+    }
+    if (
+      res.status === 403 &&
+      needsCsrf &&
+      !retriedCsrf &&
+      (code === "csrf_failed" || message.toLowerCase().includes("csrf"))
+    ) {
+      await ensureCsrfToken(true);
+      return apiFetch<T>(path, init, true);
     }
     throw new Error(message);
   }
@@ -197,6 +281,7 @@ export const api = {
   logout: async (): Promise<void> => {
     if (USE_MOCK) return;
     await apiFetch("/api/auth/logout", { method: "POST" });
+    storeCsrfToken(null);
   },
   me: async (): Promise<UserRead | null> => {
     if (USE_MOCK) return MOCK_USER;
