@@ -111,13 +111,16 @@ async def replay_demo_meeting_endpoint(
             language="en",
         ),
     )
+    import os
+
     mock_recall = MockRecallClient()
+    local_port = os.getenv("PORT", "8000")
     asyncio.create_task(
         mock_recall.replay_sample_events(
             bot_id,
             "mock_meeting_overlap.json",
             delay_sec=0.35,
-            base_url="http://127.0.0.1:8000",
+            base_url=f"http://127.0.0.1:{local_port}",
         )
     )
     return MeetingRead.model_validate(meeting)
