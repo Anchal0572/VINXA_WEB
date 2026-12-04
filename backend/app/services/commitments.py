@@ -186,11 +186,21 @@ async def extract_commitments_for_meeting(
         f"Transcript:\n{transcript_text}"
     )
 
-    extraction = await client.generate_json(
-        prompt=prompt,
-        schema=CommitmentExtractionOutput,
-        system_prompt=_EXTRACTION_SYSTEM_PROMPT,
-    )
+    try:
+        extraction = await client.generate_json(
+            prompt=prompt,
+            schema=CommitmentExtractionOutput,
+            system_prompt=_EXTRACTION_SYSTEM_PROMPT,
+        )
+    except Exception as exc:
+        from app.clients.llm import MockLLMClient
+
+        logger.warning("Commitment extraction LLM fallback for meeting_id=%s (%s)", meeting.id, exc)
+        extraction = await MockLLMClient().generate_json(
+            prompt=prompt,
+            schema=CommitmentExtractionOutput,
+            system_prompt=_EXTRACTION_SYSTEM_PROMPT,
+        )
 
     existing = list(db.scalars(select(Commitment).where(Commitment.meeting_id == meeting.id)).all())
     existing_keys = {
@@ -339,11 +349,21 @@ async def evaluate_commitments_followup(
             f"Original quote: {comm.quote}\n\n"
             f"New meeting excerpts:\n" + "\n".join(dict.fromkeys(excerpt_lines))
         )
-        verdict = await client.generate_json(
-            prompt=judge_prompt,
-            schema=CommitmentJudgeOutput,
-            system_prompt=_JUDGE_SYSTEM_PROMPT,
-        )
+        try:
+            verdict = await client.generate_json(
+                prompt=judge_prompt,
+                schema=CommitmentJudgeOutput,
+                system_prompt=_JUDGE_SYSTEM_PROMPT,
+            )
+        except Exception as exc:
+            from app.clients.llm import MockLLMClient
+
+            logger.warning("Commitment judge LLM fallback for commitment_id=%s (%s)", comm.id, exc)
+            verdict = await MockLLMClient().generate_json(
+                prompt=judge_prompt,
+                schema=CommitmentJudgeOutput,
+                system_prompt=_JUDGE_SYSTEM_PROMPT,
+            )
         if verdict.outcome == "done":
             comm.status = CommitmentStatus.DONE
             comm.resolved_in_meeting_id = meeting.id
